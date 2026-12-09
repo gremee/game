@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>За столом — рулетка на четверых</title>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120e0c;--felt:#1d2b22;--blood:#c1121f;--brass:#d9a441;--bone:#ece4d0}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(#2a1a14,#0c0907);color:var(--bone);font:15px/1.35 system-ui,sans-serif;min-height:100vh;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
+h1,h2,.f{font-family:'Russo One',Impact,sans-serif;font-weight:400;letter-spacing:.5px}
+h1{font-size:40px;margin:20px 0 4px;color:var(--blood);text-shadow:0 0 18px #c1121f88}
+main{max-width:520px;margin:auto}
+button,input{font:inherit;border-radius:8px;border:2px solid var(--brass);padding:10px 12px;margin:4px 0;width:100%}
+input{background:#0008;color:var(--bone)}
+button{background:var(--brass);color:#1a1209;font-weight:700;cursor:pointer}
+button:disabled{opacity:.4}
+.c button{padding:6px;margin:2px 0;background:var(--blood);color:#fff;border-color:#700}
+#top{display:flex;gap:8px;align-items:center;justify-content:space-between}
+#top button{width:auto}
+#info{margin:6px 0;font-size:16px;min-height:24px}
+#mid{display:flex;gap:12px;align-items:center;background:var(--felt);border:2px solid #0006;border-radius:14px;padding:8px 12px}
+#wr{position:relative;width:104px;height:104px;flex:none}
+#pt{position:absolute;top:-8px;left:0;right:0;text-align:center;color:var(--brass);z-index:2;font-style:normal;font-size:18px}
+#wh{width:100%;height:100%;border-radius:50%;border:3px solid var(--brass);background:repeating-conic-gradient(from -22.5deg,#6b1a1a 0 45deg,#10150f 0 90deg);position:relative;transition:transform 3.2s cubic-bezier(.12,.7,.1,1)}
+#wh span{position:absolute;left:50%;top:50%;width:0;height:0;font-size:17px;white-space:nowrap}
+#gun{font-size:17px}
+#pl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.c{background:#0007;border:2px solid #fff2;border-radius:12px;padding:8px;text-align:center;transition:.2s}
+.c.on{border-color:var(--brass);box-shadow:0 0 14px #d9a44166}
+.c.dead{opacity:.55;filter:grayscale(.6)}
+.c svg{height:84px}
+.sh{animation:sh .45s}
+@keyframes sh{20%{transform:translate(-8px,3px)}40%{transform:translate(8px,-3px)}60%{transform:translate(-5px,2px)}}
+#inv{display:flex;gap:6px;flex-wrap:wrap}
+#inv button{width:auto;flex:1 0 28%;padding:6px;background:#0008;color:var(--bone);font-size:20px}
+#inv small{display:block;font-size:11px}
+#inv .sel{background:var(--brass);color:#1a1209}
+#hint{font-size:13px;color:var(--brass);min-height:18px}
+#lg{font-size:14px;margin-top:8px;color:#ece4d0cc}
+#qz{position:fixed;inset:0;background:#000c;display:flex;flex-direction:column;justify-content:center;padding:24px;z-index:5;text-align:center}
+#qz[hidden],[hidden]{display:none}
+#fl{position:fixed;inset:0;background:var(--blood);opacity:0;pointer-events:none;z-index:9}
+#fl.a{animation:fl .7s}
+@keyframes fl{0%{opacity:.75}100%{opacity:0}}
+.sp{position:fixed;border-radius:50%;background:var(--blood);pointer-events:none;z-index:8;animation:sp 4s forwards}
+@keyframes sp{70%{opacity:.9}100%{opacity:0}}
+#ts{position:fixed;left:12px;right:12px;bottom:20px;background:var(--brass);color:#1a1209;padding:12px;border-radius:10px;text-align:center;font-weight:700;z-index:10;display:none}
+#er{color:#ff6b6b}
+details{margin-top:14px;font-size:14px;color:#ece4d0cc}
+</style></head><body><main>
+<div id="menu">
+<h1>ЗА СТОЛОМ</h1>
+<p>Рулетка на четверых: дробовик, колесо судьбы, предметы, испытания — и кровь. Выживает один.</p>
+<input id="nm" maxlength="12" placeholder="Твоё имя">
+<button onclick="mkHost()">Создать комнату</button>
+<input id="cd" maxlength="4" placeholder="Код комнаты (4 символа)" style="text-transform:uppercase">
+<button onclick="join($('#cd').value)">Войти в комнату</button>
+<p id="er"></p>
+<details><summary>Правила</summary>
+<p>В ружье несколько патронов: боевые и холостые, их количество известно, порядок — нет. В свой ход стреляешь в соперника или в себя. Холостой в себя — ходишь ещё раз. Боевой отрывает конечность (у каждого 5 жизней: 4 конечности и голова).</p>
+<p>В начале хода крутится колесо: бонус, лечение, проклятие, оковы, яд для соперника или испытание — решишь пример за 12 секунд, иначе выстрел в тебя. Предметы можно применять на себя и на других: 🔍 лупа, 🍺 пиво, ⛓ наручники, 🪚 пила, 💊 аптечка, ☠ яд, 🫳 вор.</p></details>
+</div>
+<div id="game" hidden>
+<div id="top"></div>
+<div id="lob" hidden></div>
+<div id="tb" hidden>
+<div id="info"></div>
+<div id="mid"><div id="wr"><i id="pt">▼</i><div id="wh"></div></div><div id="gun"></div></div>
+<div id="pl"></div>
+<div id="hint"></div><div id="inv"></div>
+<div id="lg"></div>
+</div></div>
+</main>
+<div id="qz" hidden></div><div id="fl"></div><div id="ts"></div>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),R=n=>Math.floor(Math.random()*n),E=s=>String(s).replace(/[<>&"]/g,'');
+// [иконка, название, описание, нужна цель]
+const IT=[['🔍','Лупа','узнать текущий патрон',0],['🍺','Пиво','выбросить текущий патрон',0],['⛓','Наручники','цель пропустит ход',1],['🪚','Пила','урон ×2 в этом ходу',0],['💊','Аптечка','+1 жизнь себе или другу',1],['☠','Яд','−1 жизнь в начале хода цели',1],['🫳','Вор','украсть предмет у цели',1]];
+const LN=['оторвало левую руку','оторвало правую руку','оторвало левую ногу','оторвало правую ногу'];
+const WH=['🎁','💊','💀','🎁🎁','🧠','⛓','🪚','☠'];
+const WN=['предмет','лечение','проклятие (−1 жизнь)','два предмета','испытание','оковы (пропуск хода)','пила на ход','яд случайному сопернику'];
+const P=[["M30 30L12 44",20,36],["M30 30L48 44",40,36],["M30 52L16 74",24,60],["M30 52L44 74",36,60]];
+let S,me=-1,host=false,peer,hc,conns={},G={k:0},sel=-1,code='',lk=0,lfx=0;
+const name=()=>E($('#nm').value.trim()||'Игрок'+(1+R(99)));
+const err=m=>{$('#er').textContent=m;$('#menu').hidden=false;$('#game').hidden=true};
+function toast(m){const t=$('#ts');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',3500)}
+function snd(){try{const a=new(window.AudioContext||webkitAudioContext)(),b=a.createBuffer(1,9000,9000),d=b.getChannelData(0);for(let i=0;i<9000;i++)d[i]=(Math.random()*2-1)*(1-i/9000)**2;const s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start()}catch(e){}}
+$('#wh').innerHTML=WH.map((w,i)=>`<span style="transform:rotate(${i*45}deg) translate(-14px,-48px)">${w}</span>`).join('');
+if(location.hash.length>1)$('#cd').value=location.hash.slice(1);
+
+/* ---------- ХОСТ: вся логика игры ---------- */
+function bc(){if(!host)return;if(G.mag){S.live=G.mag.filter(x=>x).length;S.bl=G.mag.length-S.live}render();for(const i in conns)conns[i]&&conns[i].open&&conns[i].send({t:'s',s:S})}
+const say=m=>{S.log.push(m);S.log=S.log.slice(-4)};
+const alive=()=>S.pl.map((p,i)=>p.hp>0?i:-1).filter(i=>i>=0);
+function hit(i,d){const p=S.pl[i],o=[];for(let k=0;k<d&&p.hp>0;k++){p.hp--;if(p.hp>0){const a=p.l.map((v,j)=>v?j:-1).filter(j=>j>=0),j=a[R(a.length)];p.l[j]=0;o.push(LN[j])}else o.push('снесло голову')}
+ say(`💥 ${p.n}: ${o.join(', ')}${p.hp<=0?' — погиб!':''}`);S.fx={i,k:Date.now()}}
+function heal(i){const p=S.pl[i];if(p.hp>=5||p.hp<=0)return;p.hp++;const m=p.l.map((v,j)=>v?-1:j).filter(j=>j>=0);if(m.length)p.l[m[R(m.length)]]=1;say(`💊 ${p.n} пришили конечность`)}
+function addItem(i,n){const p=S.pl[i];while(n--&&p.it.length<6)p.it.push(R(IT.length))}
+function reload(){const n=4+R(3),l=1+R(n-1);G.mag=[...Array(l).fill(1),...Array(n-l).fill(0)].sort(()=>Math.random()-.5);alive().forEach(i=>addItem(i,2));say(`🔄 Заряжено: ${l} боевых, ${n-l} холостых. Всем по 2 предмета`)}
+function start(){const old=S.pl,nc={};S.pl=[];old.forEach((p,i)=>{if(!p.gone){if(i>0){nc[S.pl.length]=conns[i];conns[i].i=S.pl.length}S.pl.push(p)}});conns=nc;
+ if(S.pl.length<2)return;S.pl.forEach(p=>Object.assign(p,{hp:5,l:[1,1,1,1],it:[],ct:0,ps:0,sw:0}));
+ for(const i in conns)conns[i].send({t:'hi',me:+i});
+ S.ph='play';S.log=[];S.win=null;S.q=null;reload();beginTurn(R(S.pl.length))}
+function nextTurn(from){const w=alive();if(w.length<2){S.ph='over';S.win=w[0]??null;S.st='';return bc()}
+ let i=from;do{i=(i+1)%S.pl.length}while(S.pl[i].hp<=0);beginTurn(i)}
+function beginTurn(i){const p=S.pl[i];S.turn=i;p.sw=0;S.q=null;
+ if(p.ps){p.ps--;say(`☠ Яд жжёт ${p.n}`);hit(i,1);if(p.hp<=0)return nextTurn(i)}
+ if(p.ct){p.ct=0;say(`⛓ ${p.n} в наручниках и пропускает ход`);return nextTurn(i)}
+ S.st='wheel';const r=R(8);S.wheel={k:++G.k,r};bc();setTimeout(()=>applyWheel(i,r),3400)}
+function applyWheel(i,r){const p=S.pl[i];if(S.turn!=i||S.ph!='play')return;say(`🎡 ${p.n}: ${WN[r]}`);S.st='act';
+ if(r==0)addItem(i,1);if(r==3)addItem(i,2);if(r==1)heal(i);if(r==6)p.sw=1;
+ if(r==2){hit(i,1);if(p.hp<=0)return nextTurn(i)}
+ if(r==5){p.ct=0;return nextTurn(i)}
+ if(r==7){const t=alive().filter(x=>x!=i);if(t.length)S.pl[t[R(t.length)]].ps++}
+ if(r==4){const a=2+R(9),b=2+R(9),c=R(9);G.ans=a*b+c;const o=new Set([G.ans]);while(o.size<4)o.add(G.ans+R(15)-7);S.q={t:`${a} × ${b} + ${c}`,o:[...o].sort(()=>Math.random()-.5)};S.st='quiz';G.tm=setTimeout(()=>quizEnd(i,false),12500)}
+ bc()}
+function quizEnd(i,ok){if(S.st!='quiz'||S.turn!=i)return;clearTimeout(G.tm);const p=S.pl[i];S.q=null;S.st='act';
+ if(ok){say(`✅ ${p.n} решил верно: +предмет`);addItem(i,1)}else{say(`❌ ${p.n} ошибся — выстрел!`);hit(i,1);if(p.hp<=0)return nextTurn(i)}bc()}
+function act(pid,a){if(!host||S.ph!='play'||pid!=S.turn)return;const p=S.pl[pid];
+ if(a.t=='ans'&&S.st=='quiz')return quizEnd(pid,S.q.o[a.i]==G.ans);
+ if(S.st!='act')return;const T=S.pl[a.g];
+ if(a.t=='use'){const it=p.it[a.k];if(it==null)return;
+  if(IT[it][3]&&(!T||T.hp<=0||(a.g==pid&&[2,5,6].includes(it))))return;
+  if(it==6&&!T.it.length)return toast('У цели нет предметов');
+  p.it.splice(a.k,1);say(`${IT[it][0]} ${p.n}: ${IT[it][1]}${IT[it][3]&&a.g!=pid?' → '+T.n:''}`);
+  if(it==0){const v=G.mag[0];if(pid==0)toast('🔍 Патрон: '+(v?'БОЕВОЙ 🔴':'холостой ⚪'));else conns[pid].send({t:'p',v})}
+  if(it==1){const s=G.mag.shift();say(`   выброшен ${s?'боевой':'холостой'} патрон`)}
+  if(it==2)T.ct=1;if(it==3)p.sw=1;if(it==4)heal(a.g);if(it==5)T.ps++;
+  if(it==6)p.it.push(T.it.splice(R(T.it.length),1)[0]);
+  if(!G.mag.length)reload();return bc()}
+ if(a.t=='shoot'){if(!T||T.hp<=0)return;const s=G.mag.shift(),d=p.sw?2:1;p.sw=0;
+  say(`🔫 ${p.n} → ${a.g==pid?'в себя':T.n}: ${s?'БАХ! боевой':'щёлк… холостой'}`);
+  if(s)hit(a.g,d);if(!G.mag.length)reload();
+  if(!s&&a.g==pid){say(`😮‍💨 ${p.n} ходит ещё раз`);return bc()}
+  nextTurn(pid)}}
+function left(i){if(i==null||!S)return;const p=S.pl[i];p.gone=1;if(S.ph=='play'&&p.hp>0){p.hp=0;say(`🚪 ${p.n} сбежал со стола`);S.turn==i?nextTurn(i):alive().length<2?nextTurn(i):bc()}else bc()}
+
+/* ---------- СЕТЬ ---------- */
+function showGame(){$('#menu').hidden=true;$('#game').hidden=false}
+function mkHost(){code=Array.from({length:4},()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[R(31)]).join('');
+ peer=new Peer('zastolem-'+code);
+ peer.on('error',e=>e.type=='unavailable-id'?mkHost():err('Ошибка сети: '+e.type));
+ peer.on('open',()=>{host=true;me=0;S={ph:'lobby',pl:[{n:name()}],log:[]};showGame();bc()});
+ peer.on('connection',c=>{c.on('data',d=>{
+  if(d.t=='n'){if(S.ph!='lobby'||S.pl.length>=4)return c.send({t:'x'});c.i=S.pl.push({n:E(d.n)})-1;conns[c.i]=c;c.send({t:'hi',me:c.i});bc()}
+  else if(d.t=='a'&&c.i!=null)act(c.i,d.a)});c.on('close',()=>left(c.i))})}
+function join(c){code=c.trim().toUpperCase();if(code.length<4)return err('Введи код из 4 символов');
+ peer=new Peer();peer.on('error',()=>err('Комната не найдена'));
+ peer.on('open',()=>{hc=peer.connect('zastolem-'+code,{reliable:true});
+  hc.on('open',()=>hc.send({t:'n',n:name()}));
+  hc.on('data',d=>{if(d.t=='hi'){me=d.me;showGame()}else if(d.t=='s'){S=d.s;render()}else if(d.t=='p')toast('🔍 Патрон: '+(d.v?'БОЕВОЙ 🔴':'холостой ⚪'));else if(d.t=='x')err('Комната занята или игра уже идёт')});
+  hc.on('close',()=>err('Связь с хостом потеряна'))})}
+const send=a=>host?act(me,a):hc.send({t:'a',a});
+function shr(){const u=location.href.split('#')[0]+'#'+code;navigator.share?navigator.share({title:'За столом',text:'Заходи играть!',url:u}).catch(()=>{}):navigator.clipboard.writeText(u).then(()=>toast('Ссылка скопирована'))}
+
+/* ---------- ЭКРАН ---------- */
+function fig(p){return `<svg viewBox="0 0 60 80"><g stroke="#ece4d0" stroke-width="5" stroke-linecap="round" fill="none"><path d="M30 24v28"/>${P.map((q,i)=>p.l[i]?`<path d="${q[0]}"/>`:`<circle cx="${q[1]}" cy="${q[2]}" r="5" fill="#c1121f" stroke="none"/>`).join('')}${p.hp>0?'<circle cx="30" cy="14" r="9"/>':'<path d="M22 10l16 10M38 10L22 20" stroke="#c1121f"/>'}</g></svg>`}
+function pick(k){const m=S.ph=='play'&&S.turn==me&&S.st=='act';if(!m)return;const it=S.pl[me].it[k];if(!IT[it][3]){sel=-1;return send({t:'use',k})}sel=sel==k?-1:k;render()}
+function go(i){if(sel>=0){const k=sel;sel=-1;send({t:'use',k,g:i})}else send({t:'shoot',g:i})}
+function boom(i){snd();const f=$('#fl');f.classList.remove('a');void f.offsetWidth;f.classList.add('a');const c=$('#c'+i);if(!c)return;c.classList.add('sh');const r=c.getBoundingClientRect();
+ for(let k=0;k<14;k++){const s=document.createElement('div'),z=6+R(22);s.className='sp';s.style.cssText=`width:${z}px;height:${z}px;left:${r.left+R(r.width)}px;top:${r.top+R(r.height)}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),4000)}}
+function render(){if(!S)return;const pl=S.ph!='lobby';
+ $('#lob').hidden=pl;$('#tb').hidden=!pl;
+ $('#top').innerHTML=`<span>Комната <b class="f">${code}</b></span><button onclick="shr()">Позвать друзей</button>`;
+ if(!pl){$('#lob').innerHTML=`<h2>Ждём игроков (${S.pl.filter(p=>!p.gone).length}/4)</h2>`+S.pl.map(p=>`<div class="c">${E(p.n)}${p.gone?' (вышел)':''}</div>`).join('')+(host?`<button onclick="start()" ${S.pl.length<2?'disabled':''}>Начать игру</button>`:'<p>Ждём, пока хост начнёт…</p>');return}
+ const t=S.pl[S.turn],mine=S.ph=='play'&&S.turn==me&&S.st=='act';if(!mine)sel=-1;
+ $('#info').innerHTML=S.ph=='over'?`🏆 ${S.win!=null?E(S.pl[S.win].n)+' выжил за столом!':'Никто не выжил…'} ${host?'<button onclick="start()">Сыграть ещё</button>':''}`:S.st=='wheel'?'🎡 Колесо судьбы крутится…':S.st=='quiz'?`🧠 Испытание: ${E(t.n)}`:S.turn==me?'Твой ход: стреляй или используй предметы':`Ходит ${E(t.n)}`;
+ $('#gun').innerHTML=`🔴 боевых: <b>${S.live}</b><br>⚪ холостых: <b>${S.bl}</b>`;
+ if(S.wheel&&S.wheel.k!=lk){lk=S.wheel.k;$('#wh').style.transform=`rotate(${1800*lk-S.wheel.r*45}deg)`}
+ $('#pl').innerHTML=S.pl.map((p,i)=>`<div class="c ${i==S.turn&&S.ph=='play'?'on':''} ${p.hp<=0?'dead':''}" id="c${i}">${fig(p)}<b>${E(p.n)}${i==me?' (ты)':''}</b><div>${p.hp>0?'❤'.repeat(p.hp):'☠'} ${p.ct?'⛓':''}${p.ps?'☠':''}${p.sw?'🪚':''}</div>${mine&&p.hp>0?`<button onclick="go(${i})">${sel>=0?'Применить':i==me?'Выстрелить в себя':'Выстрелить'}</button>`:''}</div>`).join('');
+ const m=S.pl[me];
+ $('#inv').innerHTML=m.it.map((x,k)=>`<button class="${sel==k?'sel':''}" onclick="pick(${k})">${IT[x][0]}<small>${IT[x][1]}</small></button>`).join('');
+ $('#hint').textContent=sel>=0?`${IT[m.it[sel]][2]} — выбери цель`:m.it.length?'Нажми предмет, чтобы применить':'';
+ $('#lg').innerHTML=S.log.map(l=>`<div>${E(l)}</div>`).join('');
+ const q=$('#qz');q.hidden=S.st!='quiz'||S.ph!='play';
+ if(!q.hidden)q.innerHTML=S.turn==me?`<h2>${S.q.t} = ?</h2><p>12 секунд. Ошибёшься — выстрел в тебя.</p>`+S.q.o.map((o,i)=>`<button onclick="send({t:'ans',i:${i}})">${o}</button>`).join(''):`<h2>${E(t.n)} решает: ${S.q.t}</h2><p>Ошибётся — получит пулю 😈</p>`;
+ if(S.fx&&S.fx.k!=lfx){lfx=S.fx.k;boom(S.fx.i)}}
+</script></body></html>

@@ -44,7 +44,7 @@ button:disabled{opacity:.4}
 .sp{position:fixed;border-radius:50%;background:var(--blood);pointer-events:none;z-index:8;animation:sp 4s forwards}
 @keyframes sp{70%{opacity:.9}100%{opacity:0}}
 #ts{position:fixed;left:12px;right:12px;bottom:20px;background:var(--brass);color:#1a1209;padding:12px;border-radius:10px;text-align:center;font-weight:700;z-index:10;display:none}
-#er{color:#ff6b6b}
+#er{color:#ff6b6b;word-break:break-word}
 details{margin-top:14px;font-size:14px;color:#ece4d0cc}
 </style></head><body><main>
 <div id="menu">
@@ -73,8 +73,8 @@ details{margin-top:14px;font-size:14px;color:#ece4d0cc}
 <div id="qz" hidden></div><div id="fl"></div><div id="ts"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL = 'https://fcosdktfqikddbaikvtx.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_k4sbQWQKmArbV0bLB1qzAg_8RzPD32q';
+const SUPABASE_URL = 'https://tcosdktfqilddbaikxtx.supabase.co'.trim();
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRjb3Nka3RmcWlsZGRiYWlreHR4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4MDQwMzAsImV4cCI6MjExMjM4MDAzMH0.iEGTr8sN23wlN3tV2FulUohpUAprKHwayuoVNbJlBew'.trim();
 
 const $=s=>document.querySelector(s),R=n=>Math.floor(Math.random()*n),E=s=>String(s).replace(/[<>&"]/g,'');
 const IT=[['🔍','Лупа','узнать текущий патрон',0],['🍺','Пиво','выбросить текущий патрон',0],['⛓','Наручники','цель пропустит ход',1],['🪚','Пила','урон ×2 в этом ходу',0],['💊','Аптечка','+1 жизнь себе или другу',1],['☠','Яд','−1 жизнь в начале хода цели',1],['🫳','Вор','украсть предмет у цели',1]];
@@ -83,12 +83,12 @@ const WH=['🎁','💊','💀','🎁🎁','🧠','⛓','🪚','☠'];
 const WN=['предмет','лечение','проклятие (−1 жизнь)','два предмета','испытание','оковы (пропуск хода)','пила на ход','яд случайному сопернику'];
 const P=[["M30 30L12 44",20,36],["M30 30L48 44",40,36],["M30 52L16 74",24,60],["M30 52L44 74",36,60]];
 
-let S,me=-1,host=false,sbClient,sbChannel,joinTimer,conns={},G={k:0},sel=-1,code='',lk=0,lfx=0;
+let S,me=-1,host=false,sbClient,sbChannel,joinTimer,connTimeout,conns={},G={k:0},sel=-1,code='',lk=0,lfx=0;
 const uid='u'+Math.random().toString(36).slice(2,10);
 
 const name=()=>E($('#nm').value.trim()||'Игрок'+(1+R(99)));
 function setBusy(b){$('#btn-host').disabled=b;$('#btn-join').disabled=b}
-const err=m=>{setBusy(false);if(joinTimer)clearInterval(joinTimer);$('#er').textContent=m;$('#menu').hidden=false;$('#game').hidden=true};
+const err=m=>{setBusy(false);if(joinTimer)clearInterval(joinTimer);if(connTimeout)clearTimeout(connTimeout);$('#er').textContent=m;$('#menu').hidden=false;$('#game').hidden=true};
 function toast(m){const t=$('#ts');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',3500)}
 function snd(){try{const a=new(window.AudioContext||webkitAudioContext)(),b=a.createBuffer(1,9000,9000),d=b.getChannelData(0);for(let i=0;i<9000;i++)d[i]=(Math.random()*2-1)*(1-i/9000)**2;const s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start()}catch(e){}}
 $('#wh').innerHTML=WH.map((w,i)=>`<span style="transform:rotate(${i*45}deg) translate(-14px,-48px)">${w}</span>`).join('');
@@ -142,14 +142,18 @@ function act(pid,a){if(!host||S.ph!='play'||pid!=S.turn)return;const p=S.pl[pid]
 function left(i){if(i==null||!S)return;const p=S.pl[i];p.gone=1;if(S.ph=='play'&&p.hp>0){p.hp=0;say(`🚪 ${p.n} сбежал со стола`);S.turn==i?nextTurn(i):alive().length<2?nextTurn(i):bc()}else bc()}
 
 /* ---------- СЕТЬ: Supabase Realtime (HTTPS/WSS 443) ---------- */
-function showGame(){setBusy(false);$('#menu').hidden=true;$('#game').hidden=false}
+function showGame(){setBusy(false);if(connTimeout)clearTimeout(connTimeout);$('#menu').hidden=true;$('#game').hidden=false}
 
 function ensureSupabase(){
   if(!window.supabase){
-    err('Не загрузился модуль Supabase. Проверь интернет и обнови страницу.');
+    err('Не загрузился скрипт Supabase. Проверь интернет и обнови страницу.');
     return false;
   }
-  if(!sbClient)sbClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  if(!sbClient){
+    sbClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
+      realtime:{params:{eventsPerSecond:20}}
+    });
+  }
   return true;
 }
 
@@ -161,6 +165,9 @@ function mkHost(){
   code=Array.from({length:4},()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[R(31)]).join('');
 
   if(sbChannel)sbClient.removeChannel(sbChannel);
+  if(connTimeout)clearTimeout(connTimeout);
+  connTimeout=setTimeout(()=>err('Таймаут подключения (7 сек). Попробуй выключить VPN или обновить страницу.'),7000);
+
   sbChannel=sbClient.channel('zastolem-'+code,{config:{broadcast:{self:false},presence:{key:uid}}});
 
   sbChannel
@@ -198,12 +205,12 @@ function mkHost(){
         left(+slot);
       }
     })
-    .subscribe(async status=>{
+    .subscribe(async (status,error)=>{
       if(status==='SUBSCRIBED'){
         await sbChannel.track({role:'host'});
         host=true;me=0;S={ph:'lobby',pl:[{n:name()}],log:[]};showGame();bc();
       }else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){
-        err('Ошибка подключения к серверу. Попробуй ещё раз.');
+        err('Ошибка Supabase ('+status+'): '+(error?.message||'проверь соединение или выключи VPN'));
       }
     });
 }
@@ -216,6 +223,9 @@ function join(c){
   setBusy(true);
 
   if(sbChannel)sbClient.removeChannel(sbChannel);
+  if(connTimeout)clearTimeout(connTimeout);
+  connTimeout=setTimeout(()=>err('Таймаут подключения (7 сек). Попробуй выключить VPN или обновить страницу.'),7000);
+
   me=-1;
   host=false;
   sbChannel=sbClient.channel('zastolem-'+code,{config:{broadcast:{self:false},presence:{key:uid}}});
@@ -234,8 +244,9 @@ function join(c){
         err('Комната занята или игра уже идёт');
       }
     })
-    .subscribe(async status=>{
+    .subscribe(async (status,error)=>{
       if(status==='SUBSCRIBED'){
+        if(connTimeout)clearTimeout(connTimeout);
         await sbChannel.track({role:'guest'});
         const sendHello=()=>sbChannel.send({type:'broadcast',event:'msg',payload:{t:'n',n:name(),from:uid}});
         sendHello();
@@ -247,7 +258,63 @@ function join(c){
           sendHello();
         },1200);
       }else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){
-        err('Ошибка подключения к серверу. Попробуй ещё раз.');
+        err('Ошибка Supabase ('+status+'): '+(error?.message||'проверь соединение или выключи VPN'));
+      }
+    });
+}
+
+function send(a){
+  if(host)return act(me,a);
+  if(sbChannel){
+    sbChannel.send({type:'broadcast',event:'msg',payload:{t:'a',a,from:uid}});
+  }
+}
+
+function shr(){const u=location.href.split('#')[0]+'#'+code;navigator.share?navigator.share({title:'За столом',text:'Заходи играть!',url:u}).catch(()=>{}):navigator.clipboard.writeText(u).then(()=>toast('Ссылка скопирована'))}
+
+/* ---------- ЭКРАН ---------- */
+function fig(p){return `<svg viewBox="0 0 60 80"><g stroke="#ece4d0" stroke-width="5" stroke-linecap="round" fill="none"><path d="M30 24v28"/>${P.map((q,i)=>p.l[i]?`<path d="${q[0]}"/>`:`<circle cx="${q[1]}" cy="${q[2]}" r="5" fill="#c1121f" stroke="none"/>`).join('')}${p.hp>0?'<circle cx="30" cy="14" r="9"/>':'<path d="M22 10l16 10M38 10L22 20" stroke="#c1121f"/>'}</g></svg>`}
+function pick(k){const m=S.ph=='play'&&S.turn==me&&S.st=='act';if(!m)return;const it=S.pl[me].it[k];if(!IT[it][3]){sel=-1;return send({t:'use',k})}sel=sel==k?-1:k;render()}
+function go(i){if(sel>=0){const k=sel;sel=-1;send({t:'use',k,g:i})}else send({t:'shoot',g:i})}
+function boom(i){snd();const f=$('#fl');f.classList.remove('a');void f.offsetWidth;f.classList.add('a');const c=$('#c'+i);if(!c)return;c.classList.add('sh');const r=c.getBoundingClientRect();
+ for(let k=0;k<14;k++){const s=document.createElement('div'),z=6+R(22);s.className='sp';s.style.cssText=`width:${z}px;height:${z}px;left:${r.left+R(r.width)}px;top:${r.top+R(r.height)}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),4000)}}
+function render(){if(!S)return;const pl=S.ph!='lobby';
+ $('#lob').hidden=pl;$('#tb').hidden=!pl;
+ $('#top').innerHTML=`<span>Комната <b class="f">${code}</b></span><button onclick="shr()">Позвать друзей</button>`;
+ if(!pl){$('#lob').innerHTML=`<h2>Ждём игроков (${S.pl.filter(p=>!p.gone).length}/4)</h2>`+S.pl.map(p=>`<div class="c">${E(p.n)}${p.gone?' (вышел)':''}</div>`).join('')+(host?`<button onclick="start()" ${S.pl.length<2?'disabled':''}>Начать игру</button>`:'<p>Ждём, пока хост начнёт…</p>');return}
+ const t=S.pl[S.turn],mine=S.ph=='play'&&S.turn==me&&S.st=='act';if(!mine)sel=-1;
+ $('#info').innerHTML=S.ph=='over'?`🏆 ${S.win!=null?E(S.pl[S.win].n)+' выжил за столом!':'Никто не выжил…'} ${host?'<button onclick="start()">Сыграть ещё</button>':''}`:S.st=='wheel'?'🎡 Колесо судьбы крутится…':S.st=='quiz'?`🧠 Испытание: ${E(t.n)}`:S.turn==me?'Твой ход: стреляй или используй предметы':`Ходит ${E(t.n)}`;
+ $('#gun').innerHTML=`🔴 боевых: <b>${S.live}</b><br>⚪ холостых: <b>${S.bl}</b>`;
+ if(S.wheel&&S.wheel.k!=lk){lk=S.wheel.k;$('#wh').style.transform=`rotate(${1800*lk-S.wheel.r*45}deg)`}
+ $('#pl').innerHTML=S.pl.map((p,i)=>`<div class="c ${i==S.turn&&S.ph=='play'?'on':''} ${p.hp<=0?'dead':''}" id="c${i}">${fig(p)}<b>${E(p.n)}${i==me?' (ты)':''}</b><div>${p.hp>0?'❤'.repeat(p.hp):'☠'} ${p.ct?'⛓':''}${p.ps?'☠':''}${p.sw?'🪚':''}</div>${mine&&p.hp>0?`<button onclick="go(${i})">${sel>=0?'Применить':i==me?'Выстрелить в себя':'Выстрелить'}</button>`:''}</div>`).join('');
+ const m=S.pl[me];
+ $('#inv').innerHTML=m.it.map((x,k)=>`<button class="${sel==k?'sel':''}" onclick="pick(${k})">${IT[x][0]}<small>${IT[x][1]}</small></button>`).join('');
+ $('#hint').textContent=sel>=0?`${IT[m.it[sel]][2]} — выбери цель`:m.it.length?'Нажми предмет, чтобы применить':'';
+ $('#lg').innerHTML=S.log.map(l=>`<div>${E(l)}</div>`).join('');
+ const q=$('#qz');q.hidden=S.st!='quiz'||S.ph!='play';
+ if(!q.hidden)q.innerHTML=S.turn==me?`<h2>${S.q.t} = ?</h2><p>12 секунд. Ошибёшься — выстрел в тебя.</p>`+S.q.o.map((o,i)=>`<button onclick="send({t:'ans',i:${i}})">${o}</button>`).join(''):`<h2>${E(t.n)} решает: ${S.q.t}</h2><p>Ошибётся — получит пулю 😈</p>`;
+ if(S.fx&&S.fx.k!=lfx){lfx=S.fx.k;boom(S.fx.i)}}
+</script></body></html>
+'холостой ⚪'));
+      }else if(payload.t==='x'){
+        err('Комната занята или игра уже идёт');
+      }
+    })
+    .subscribe(async (status,error)=>{
+      if(status==='SUBSCRIBED'){
+        if(connTimeout)clearTimeout(connTimeout);
+        await sbChannel.track({role:'guest'});
+        const sendHello=()=>sbChannel.send({type:'broadcast',event:'msg',payload:{t:'n',n:name(),from:uid}});
+        sendHello();
+        let tries=0;
+        joinTimer=setInterval(()=>{
+          if(me>=0){clearInterval(joinTimer);return}
+          tries++;
+          if(tries>8){err('Комната не найдена. Проверь код.');return}
+          sendHello();
+        },1200);
+      }else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){
+        err('Ошибка Supabase ('+status+'): '+(error?.message||'проверь ключ eyJ... или VPN'));
       }
     });
 }

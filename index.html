@@ -3,351 +3,95 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>За столом — рулетка на четверых</title>
 <style>
-:root{--bg:#120e0c;--felt:#1d2b22;--blood:#c1121f;--brass:#d9a441;--bone:#ece4d0}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(#2a1a14,#0c0907);color:var(--bone);font:15px/1.35 system-ui,-apple-system,sans-serif;min-height:100vh;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
-h1,h2,.f{font-family:Impact,'Arial Black',system-ui,sans-serif;font-weight:900;letter-spacing:.8px}
-h1{font-size:40px;margin:20px 0 4px;color:var(--blood);text-shadow:0 0 18px #c1121f88}
+:root{--blood:#c1121f;--brass:#d9a441;--bone:#ece4d0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;background:#080504;color:var(--bone);font:14px/1.3 system-ui,-apple-system,sans-serif;user-select:none;padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom))}
+h1,h2,.f{font-family:Impact,'Arial Black',system-ui,sans-serif;font-weight:900;letter-spacing:1px}
+h1{font-size:46px;margin:30px 0 4px;color:var(--blood);text-shadow:0 0 22px #c1121f99,0 4px 0 #3a0508}
 main{max-width:520px;margin:auto}
-button,input{font:inherit;border-radius:8px;border:2px solid var(--brass);padding:10px 12px;margin:4px 0;width:100%}
-input{background:#0008;color:var(--bone)}
-button{background:var(--brass);color:#1a1209;font-weight:700;cursor:pointer}
-button:disabled{opacity:.4}
-.c button{padding:6px;margin:2px 0;background:var(--blood);color:#fff;border-color:#700}
-#top{display:flex;gap:8px;align-items:center;justify-content:space-between}
-#top button{width:auto}
-#info{margin:6px 0;font-size:16px;min-height:24px}
-#mid{display:flex;gap:12px;align-items:center;background:var(--felt);border:2px solid #0006;border-radius:14px;padding:8px 12px}
-#wr{position:relative;width:104px;height:104px;flex:none}
-#pt{position:absolute;top:-8px;left:0;right:0;text-align:center;color:var(--brass);z-index:2;font-style:normal;font-size:18px}
-#wh{width:100%;height:100%;border-radius:50%;border:3px solid var(--brass);background:repeating-conic-gradient(from -22.5deg,#6b1a1a 0 45deg,#10150f 0 90deg);position:relative;transition:transform 3.2s cubic-bezier(.12,.7,.1,1)}
-#wh span{position:absolute;left:50%;top:50%;width:0;height:0;font-size:17px;white-space:nowrap}
-#gun{font-size:17px}
-#pl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
-.c{background:#0007;border:2px solid #fff2;border-radius:12px;padding:8px;text-align:center;transition:.2s}
-.c.on{border-color:var(--brass);box-shadow:0 0 14px #d9a44166}
-.c.dead{opacity:.55;filter:grayscale(.6)}
-.c svg{height:84px}
-.sh{animation:sh .45s}
-@keyframes sh{20%{transform:translate(-8px,3px)}40%{transform:translate(8px,-3px)}60%{transform:translate(-5px,2px)}}
+#lamp{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 90% 55% at 50% -8%,#ffd9964d,transparent 70%);animation:fk 7s infinite;z-index:1}
+@keyframes fk{0%,100%{opacity:1}41%{opacity:1}42%{opacity:.45}43%{opacity:1}45%{opacity:.6}46%{opacity:1}80%{opacity:.85}}
+#vg{position:fixed;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at 50% 45%,transparent 35%,#000d 115%)}
+body.low #vg{animation:hb 1.1s infinite;background:radial-gradient(ellipse at 50% 45%,transparent 25%,#7a0008cc 120%)}
+@keyframes hb{0%,30%,100%{opacity:.5}12%{opacity:1}}
+button,input{font:inherit;border-radius:10px;border:2px solid var(--brass);padding:11px 12px;margin:4px 0;width:100%}
+input{background:#0009;color:var(--bone)}
+button{background:linear-gradient(#e6b455,#b8842a);color:#1a1209;font-weight:800;cursor:pointer}
+button:active{transform:scale(.97)}button:disabled{opacity:.4}
+#top{display:flex;gap:8px;align-items:center;justify-content:space-between;position:relative;z-index:3}
+#top button{width:auto;padding:6px 10px;font-size:13px}
+#game{position:relative;z-index:3;display:flex;flex-direction:column;min-height:calc(100dvh - 16px)}
+#tb{flex:1;display:flex;flex-direction:column}
+#info{margin:4px 0;font-size:15px;text-align:center;min-height:22px}
+#tbl{flex:1;display:grid;grid-template-columns:1fr 1.35fr 1fr;grid-template-rows:auto 1fr auto;gap:6px;padding:10px;border-radius:40px;border:7px solid #3b2314;outline:2px solid #0008;background:radial-gradient(ellipse at 50% 40%,#1d5038,#0b2118 78%);box-shadow:inset 0 0 50px #000d,0 12px 30px #000}
+.s{background:#0006;border:2px solid #fff1;border-radius:14px;padding:6px 4px;text-align:center;transition:.2s;min-width:0;position:relative}
+.s.t{grid-area:1/2}.s.l{grid-area:2/1;align-self:center}.s.r{grid-area:2/3;align-self:center}.s.b{grid-area:3/1/4/4}
+.s b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s svg{height:70px}.s.b svg{height:84px}
+.s.on{border-color:var(--brass);box-shadow:0 0 16px #d9a44177}
+.s.on::after{content:'▼';position:absolute;top:-13px;left:0;right:0;color:var(--brass);font-size:14px}
+.s.dead{opacity:.5;filter:grayscale(.7)}
+.s.tgt{border-color:#c1121f88}.s.aim{border-color:var(--blood);box-shadow:0 0 18px var(--blood);background:#3a0508aa}
+.hp{font-size:13px;letter-spacing:-1px;color:#444}.hp u{text-decoration:none;color:#e0242f}
+.st{font-size:12px;min-height:16px}
+.sh{animation:sh .5s}
+@keyframes sh{20%{transform:translate(-9px,3px)}40%{transform:translate(9px,-3px)}60%{transform:translate(-5px,2px)}}
+#ce{grid-area:2/2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;position:relative}
+#wr{position:relative;width:128px;height:128px}
+#pt{position:absolute;top:-10px;left:0;right:0;text-align:center;color:var(--brass);z-index:2;font-style:normal;font-size:20px}
+#wh{width:100%;height:100%;border-radius:50%;border:4px solid var(--brass);background:repeating-conic-gradient(from -22.5deg,#7a1520 0 45deg,#0d1210 0 90deg);position:relative;transition:transform 3.2s cubic-bezier(.12,.7,.1,1);box-shadow:0 0 20px #000,inset 0 0 14px #000}
+#wh span{position:absolute;left:50%;top:50%;width:0;height:0;font-size:19px;white-space:nowrap}
+#gun{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;max-width:130px}
+#gun i{width:9px;height:20px;border-radius:3px 3px 1px 1px}
+#gun .r{background:linear-gradient(#e0242f,#7a0a12)}#gun .w{background:linear-gradient(#8fb4d9,#3d5a7a)}
+#ev{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:900 34px Impact,'Arial Black',sans-serif;white-space:nowrap;pointer-events:none;opacity:0;z-index:6;text-shadow:0 3px 0 #000,0 0 18px #000}
+#ev.r{color:var(--blood)}#ev.w{color:#cfd8dc}#ev.g{color:var(--brass);font-size:20px}
+#ev.a{animation:ev 1.6s}
+@keyframes ev{0%{opacity:0;transform:translate(-50%,-50%) scale(2.2)}12%{opacity:1;transform:translate(-50%,-50%) scale(1)}75%{opacity:1}100%{opacity:0}}
+#bt{margin-top:8px}
+.fire{background:linear-gradient(#e0242f,#8a0c15);color:#fff;border-color:#ff6b6b;font-size:16px;font-family:Impact,sans-serif;letter-spacing:1px}
 #inv{display:flex;gap:6px;flex-wrap:wrap}
-#inv button{width:auto;flex:1 0 28%;padding:6px;background:#0008;color:var(--bone);font-size:20px}
+#inv button{width:auto;flex:1 0 22%;padding:5px 2px;background:#000a;color:var(--bone);font-size:22px;font-weight:400}
 #inv small{display:block;font-size:11px}
 #inv .sel{background:var(--brass);color:#1a1209}
-#hint{font-size:13px;color:var(--brass);min-height:18px}
-#lg{font-size:14px;margin-top:8px;color:#ece4d0cc}
-#qz{position:fixed;inset:0;background:#000c;display:flex;flex-direction:column;justify-content:center;padding:24px;z-index:5;text-align:center}
-#qz[hidden],[hidden]{display:none}
+#hint{font-size:13px;color:var(--brass);min-height:17px;text-align:center}
+#lg{font-size:13px;margin-top:6px;color:#ece4d0bb;min-height:70px}
+#ov{position:fixed;inset:0;background:#000d;display:flex;flex-direction:column;justify-content:center;padding:26px;z-index:7;text-align:center}
+.bar{height:8px;background:#fff2;border-radius:4px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--blood);animation:br 12s linear forwards}
+@keyframes br{from{width:100%}to{width:0}}
 #fl{position:fixed;inset:0;background:var(--blood);opacity:0;pointer-events:none;z-index:9}
-#fl.a{animation:fl .7s}
-@keyframes fl{0%{opacity:.75}100%{opacity:0}}
-.sp{position:fixed;border-radius:50%;background:var(--blood);pointer-events:none;z-index:8;animation:sp 4s forwards}
-@keyframes sp{70%{opacity:.9}100%{opacity:0}}
+#fl.a{animation:fl .8s}
+@keyframes fl{0%{opacity:.8}100%{opacity:0}}
+.sp{position:fixed;border-radius:50%;background:var(--blood);pointer-events:none;z-index:8;animation:sp 5s forwards}
+@keyframes sp{75%{opacity:.9}100%{opacity:0}}
 #ts{position:fixed;left:12px;right:12px;bottom:20px;background:var(--brass);color:#1a1209;padding:12px;border-radius:10px;text-align:center;font-weight:700;z-index:10;display:none}
-#er{color:#ff6b6b;word-break:break-word}
+#er{color:#ff6b6b;word-break:break-word;position:relative;z-index:3}
+#menu{position:relative;z-index:3}
 details{margin-top:14px;font-size:14px;color:#ece4d0cc}
-</style></head><body><main>
+.c{background:#0007;border:2px solid #fff2;border-radius:12px;padding:10px;margin:6px 0;text-align:center}
+</style></head><body><div id="lamp"></div><div id="vg"></div><main>
 <div id="menu">
 <h1>ЗА СТОЛОМ</h1>
-<p>Рулетка на четверых: дробовик, колесо судьбы, предметы, испытания — и кровь. Выживает один.</p>
+<p>Тусклая лампа, дробовик и три друга напротив. Колесо судьбы решает, кому повезёт. Выживет один.</p>
 <input id="nm" maxlength="12" placeholder="Твоё имя">
 <button id="btn-host" onclick="mkHost()">Создать комнату</button>
 <input id="cd" maxlength="4" placeholder="Код комнаты (4 символа)" style="text-transform:uppercase">
 <button id="btn-join" onclick="join($('#cd').value)">Войти в комнату</button>
 <p id="er"></p>
 <details><summary>Правила</summary>
-<p>В ружье несколько патронов: боевые и холостые, их количество известно, порядок — нет. В свой ход стреляешь в соперника или в себя. Холостой в себя — ходишь ещё раз. Боевой отрывает конечность (у каждого 5 жизней: 4 конечности и голова).</p>
-<p>В начале хода крутится колесо: бонус, лечение, проклятие, оковы, яд для соперника или испытание — решишь пример за 12 секунд, иначе выстрел в тебя. Предметы можно применять на себя и на других: 🔍 лупа, 🍺 пиво, ⛓ наручники, 🪚 пила, 💊 аптечка, ☠ яд, 🫳 вор.</p></details>
+<p>В ружье боевые и холостые патроны: сколько каких, известно, порядок нет. В свой ход выбери игрока и стреляй. Холостой в себя даёт ещё ход. Боевой отрывает конечность (5 жизней: 4 конечности и голова).</p>
+<p>В начале хода крутится колесо: предмет, лечение, проклятие, оковы, пила, яд сопернику или испытание (реши пример за 12 секунд, иначе выстрел). Предметы: 🔍 лупа, 🍺 пиво, ⛓ наручники, 🪚 пила, 💊 аптечка, ☠ яд, 🫳 вор.</p></details>
 </div>
 <div id="game" hidden>
 <div id="top"></div>
 <div id="lob" hidden></div>
 <div id="tb" hidden>
 <div id="info"></div>
-<div id="mid"><div id="wr"><i id="pt">▼</i><div id="wh"></div></div><div id="gun"></div></div>
-<div id="pl"></div>
-<div id="hint"></div><div id="inv"></div>
+<div id="tbl"><div id="ce"><div id="wr"><i id="pt">▼</i><div id="wh"></div></div><div id="gun"></div><div id="ev"></div></div><div id="seats" style="display:contents"></div></div>
+<div id="bt"></div>
 <div id="lg"></div>
 </div></div>
 </main>
-<div id="qz" hidden></div><div id="fl"></div><div id="ts"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const SUPABASE_URL = 'https://tcosdktfqilddbaikxtx.supabase.co'.trim();
-const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRjb3Nka3RmcWlsZGRiYWlreHR4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4MDQwMzAsImV4cCI6MjExMjM4MDAzMH0.iEGTr8sN23wlN3tV2FulUohpUAprKHwayuoVNbJlBew'.trim();
-
-const $=s=>document.querySelector(s),R=n=>Math.floor(Math.random()*n),E=s=>String(s).replace(/[<>&"]/g,'');
-const IT=[['🔍','Лупа','узнать текущий патрон',0],['🍺','Пиво','выбросить текущий патрон',0],['⛓','Наручники','цель пропустит ход',1],['🪚','Пила','урон ×2 в этом ходу',0],['💊','Аптечка','+1 жизнь себе или другу',1],['☠','Яд','−1 жизнь в начале хода цели',1],['🫳','Вор','украсть предмет у цели',1]];
-const LN=['оторвало левую руку','оторвало правую руку','оторвало левую ногу','оторвало правую ногу'];
-const WH=['🎁','💊','💀','🎁🎁','🧠','⛓','🪚','☠'];
-const WN=['предмет','лечение','проклятие (−1 жизнь)','два предмета','испытание','оковы (пропуск хода)','пила на ход','яд случайному сопернику'];
-const P=[["M30 30L12 44",20,36],["M30 30L48 44",40,36],["M30 52L16 74",24,60],["M30 52L44 74",36,60]];
-
-let S,me=-1,host=false,sbClient,sbChannel,joinTimer,connTimeout,conns={},G={k:0},sel=-1,code='',lk=0,lfx=0;
-const uid='u'+Math.random().toString(36).slice(2,10);
-
-const name=()=>E($('#nm').value.trim()||'Игрок'+(1+R(99)));
-function setBusy(b){$('#btn-host').disabled=b;$('#btn-join').disabled=b}
-const err=m=>{setBusy(false);if(joinTimer)clearInterval(joinTimer);if(connTimeout)clearTimeout(connTimeout);$('#er').textContent=m;$('#menu').hidden=false;$('#game').hidden=true};
-function toast(m){const t=$('#ts');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',3500)}
-function snd(){try{const a=new(window.AudioContext||webkitAudioContext)(),b=a.createBuffer(1,9000,9000),d=b.getChannelData(0);for(let i=0;i<9000;i++)d[i]=(Math.random()*2-1)*(1-i/9000)**2;const s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start()}catch(e){}}
-$('#wh').innerHTML=WH.map((w,i)=>`<span style="transform:rotate(${i*45}deg) translate(-14px,-48px)">${w}</span>`).join('');
-if(location.hash.length>1)$('#cd').value=location.hash.slice(1);
-
-/* ---------- ХОСТ: вся логика игры ---------- */
-function bc(){if(!host)return;if(G.mag){S.live=G.mag.filter(x=>x).length;S.bl=G.mag.length-S.live}render();for(const i in conns)conns[i]&&conns[i].open&&conns[i].send({t:'s',s:S})}
-const say=m=>{S.log.push(m);S.log=S.log.slice(-4)};
-const alive=()=>S.pl.map((p,i)=>p.hp>0?i:-1).filter(i=>i>=0);
-function hit(i,d){const p=S.pl[i],o=[];for(let k=0;k<d&&p.hp>0;k++){p.hp--;if(p.hp>0){const a=p.l.map((v,j)=>v?j:-1).filter(j=>j>=0),j=a[R(a.length)];p.l[j]=0;o.push(LN[j])}else o.push('снесло голову')}
- say(`💥 ${p.n}: ${o.join(', ')}${p.hp<=0?' — погиб!':''}`);S.fx={i,k:Date.now()}}
-function heal(i){const p=S.pl[i];if(p.hp>=5||p.hp<=0)return;p.hp++;const m=p.l.map((v,j)=>v?-1:j).filter(j=>j>=0);if(m.length)p.l[m[R(m.length)]]=1;say(`💊 ${p.n} пришили конечность`)}
-function addItem(i,n){const p=S.pl[i];while(n--&&p.it.length<6)p.it.push(R(IT.length))}
-function reload(){const n=4+R(3),l=1+R(n-1);G.mag=[...Array(l).fill(1),...Array(n-l).fill(0)].sort(()=>Math.random()-.5);alive().forEach(i=>addItem(i,2));say(`🔄 Заряжено: ${l} боевых, ${n-l} холостых. Всем по 2 предмета`)}
-function start(){const old=S.pl,nc={};S.pl=[];old.forEach((p,i)=>{if(!p.gone){if(i>0){nc[S.pl.length]=conns[i];conns[i].i=S.pl.length}S.pl.push(p)}});conns=nc;
- if(S.pl.length<2)return;S.pl.forEach(p=>Object.assign(p,{hp:5,l:[1,1,1,1],it:[],ct:0,ps:0,sw:0}));
- for(const i in conns)conns[i].send({t:'hi',me:+i});
- S.ph='play';S.log=[];S.win=null;S.q=null;reload();beginTurn(R(S.pl.length))}
-function nextTurn(from){const w=alive();if(w.length<2){S.ph='over';S.win=w[0]??null;S.st='';return bc()}
- let i=from;do{i=(i+1)%S.pl.length}while(S.pl[i].hp<=0);beginTurn(i)}
-function beginTurn(i){const p=S.pl[i];S.turn=i;p.sw=0;S.q=null;
- if(p.ps){p.ps--;say(`☠ Яд жжёт ${p.n}`);hit(i,1);if(p.hp<=0)return nextTurn(i)}
- if(p.ct){p.ct=0;say(`⛓ ${p.n} в наручниках и пропускает ход`);return nextTurn(i)}
- S.st='wheel';const r=R(8);S.wheel={k:++G.k,r};bc();setTimeout(()=>applyWheel(i,r),3400)}
-function applyWheel(i,r){const p=S.pl[i];if(S.turn!=i||S.ph!='play')return;say(`🎡 ${p.n}: ${WN[r]}`);S.st='act';
- if(r==0)addItem(i,1);if(r==3)addItem(i,2);if(r==1)heal(i);if(r==6)p.sw=1;
- if(r==2){hit(i,1);if(p.hp<=0)return nextTurn(i)}
- if(r==5){p.ct=0;return nextTurn(i)}
- if(r==7){const t=alive().filter(x=>x!=i);if(t.length)S.pl[t[R(t.length)]].ps++}
- if(r==4){const a=2+R(9),b=2+R(9),c=R(9);G.ans=a*b+c;const o=new Set([G.ans]);while(o.size<4)o.add(G.ans+R(15)-7);S.q={t:`${a} × ${b} + ${c}`,o:[...o].sort(()=>Math.random()-.5)};S.st='quiz';G.tm=setTimeout(()=>quizEnd(i,false),12500)}
- bc()}
-function quizEnd(i,ok){if(S.st!='quiz'||S.turn!=i)return;clearTimeout(G.tm);const p=S.pl[i];S.q=null;S.st='act';
- if(ok){say(`✅ ${p.n} решил верно: +предмет`);addItem(i,1)}else{say(`❌ ${p.n} ошибся — выстрел!`);hit(i,1);if(p.hp<=0)return nextTurn(i)}bc()}
-function act(pid,a){if(!host||S.ph!='play'||pid!=S.turn)return;const p=S.pl[pid];
- if(a.t=='ans'&&S.st=='quiz')return quizEnd(pid,S.q.o[a.i]==G.ans);
- if(S.st!='act')return;const T=S.pl[a.g];
- if(a.t=='use'){const it=p.it[a.k];if(it==null)return;
-  if(IT[it][3]&&(!T||T.hp<=0||(a.g==pid&&[2,5,6].includes(it))))return;
-  if(it==6&&!T.it.length)return toast('У цели нет предметов');
-  p.it.splice(a.k,1);say(`${IT[it][0]} ${p.n}: ${IT[it][1]}${IT[it][3]&&a.g!=pid?' → '+T.n:''}`);
-  if(it==0){const v=G.mag[0];if(pid==0)toast('🔍 Патрон: '+(v?'БОЕВОЙ 🔴':'холостой ⚪'));else conns[pid].send({t:'p',v})}
-  if(it==1){const s=G.mag.shift();say(`   выброшен ${s?'боевой':'холостой'} патрон`)}
-  if(it==2)T.ct=1;if(it==3)p.sw=1;if(it==4)heal(a.g);if(it==5)T.ps++;
-  if(it==6)p.it.push(T.it.splice(R(T.it.length),1)[0]);
-  if(!G.mag.length)reload();return bc()}
- if(a.t=='shoot'){if(!T||T.hp<=0)return;const s=G.mag.shift(),d=p.sw?2:1;p.sw=0;
-  say(`🔫 ${p.n} → ${a.g==pid?'в себя':T.n}: ${s?'БАХ! боевой':'щёлк… холостой'}`);
-  if(s)hit(a.g,d);if(!G.mag.length)reload();
-  if(!s&&a.g==pid){say(`😮‍💨 ${p.n} ходит ещё раз`);return bc()}
-  nextTurn(pid)}}
-function left(i){if(i==null||!S)return;const p=S.pl[i];p.gone=1;if(S.ph=='play'&&p.hp>0){p.hp=0;say(`🚪 ${p.n} сбежал со стола`);S.turn==i?nextTurn(i):alive().length<2?nextTurn(i):bc()}else bc()}
-
-/* ---------- СЕТЬ: Supabase Realtime (HTTPS/WSS 443) ---------- */
-function showGame(){setBusy(false);if(connTimeout)clearTimeout(connTimeout);$('#menu').hidden=true;$('#game').hidden=false}
-
-function ensureSupabase(){
-  if(!window.supabase){
-    err('Не загрузился скрипт Supabase. Проверь интернет и обнови страницу.');
-    return false;
-  }
-  if(!sbClient){
-    sbClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
-      realtime:{params:{eventsPerSecond:20}}
-    });
-  }
-  return true;
-}
-
-function mkHost(){
-  $('#er').textContent='';
-  if(!ensureSupabase())return;
-  setBusy(true);
-  conns={};
-  code=Array.from({length:4},()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[R(31)]).join('');
-
-  if(sbChannel)sbClient.removeChannel(sbChannel);
-  if(connTimeout)clearTimeout(connTimeout);
-  connTimeout=setTimeout(()=>err('Таймаут подключения (7 сек). Попробуй выключить VPN или обновить страницу.'),7000);
-
-  sbChannel=sbClient.channel('zastolem-'+code,{config:{broadcast:{self:false},presence:{key:uid}}});
-
-  sbChannel
-    .on('broadcast',{event:'msg'},({payload})=>{
-      if(!payload||(payload.to&&payload.to!==uid))return;
-      if(payload.t==='n'){
-        const existingIdx=Object.keys(conns).find(k=>conns[k]&&conns[k].uid===payload.from);
-        if(existingIdx!=null){
-          conns[existingIdx].send({t:'hi',me:+existingIdx});
-          bc();
-          return;
-        }
-        if(S.ph!=='lobby'||S.pl.filter(p=>!p.gone).length>=4){
-          sbChannel.send({type:'broadcast',event:'msg',payload:{t:'x',to:payload.from}});
-          return;
-        }
-        const slot=S.pl.push({n:E(payload.n)})-1;
-        conns[slot]={
-          uid:payload.from,
-          i:slot,
-          open:true,
-          send:obj=>sbChannel.send({type:'broadcast',event:'msg',payload:{...obj,to:payload.from}})
-        };
-        conns[slot].send({t:'hi',me:slot});
-        bc();
-      }else if(payload.t==='a'){
-        const slot=Object.keys(conns).find(k=>conns[k]&&conns[k].uid===payload.from);
-        if(slot!=null)act(+slot,payload.a);
-      }
-    })
-    .on('presence',{event:'leave'},({key})=>{
-      const slot=Object.keys(conns).find(k=>conns[k]&&conns[k].uid===key);
-      if(slot!=null){
-        conns[slot].open=false;
-        left(+slot);
-      }
-    })
-    .subscribe(async (status,error)=>{
-      if(status==='SUBSCRIBED'){
-        await sbChannel.track({role:'host'});
-        host=true;me=0;S={ph:'lobby',pl:[{n:name()}],log:[]};showGame();bc();
-      }else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){
-        err('Ошибка Supabase ('+status+'): '+(error?.message||'проверь соединение или выключи VPN'));
-      }
-    });
-}
-
-function join(c){
-  $('#er').textContent='';
-  code=c.trim().toUpperCase();
-  if(code.length<4)return err('Введи код из 4 символов');
-  if(!ensureSupabase())return;
-  setBusy(true);
-
-  if(sbChannel)sbClient.removeChannel(sbChannel);
-  if(connTimeout)clearTimeout(connTimeout);
-  connTimeout=setTimeout(()=>err('Таймаут подключения (7 сек). Попробуй выключить VPN или обновить страницу.'),7000);
-
-  me=-1;
-  host=false;
-  sbChannel=sbClient.channel('zastolem-'+code,{config:{broadcast:{self:false},presence:{key:uid}}});
-
-  sbChannel
-    .on('broadcast',{event:'msg'},({payload})=>{
-      if(!payload||(payload.to&&payload.to!==uid))return;
-      if(payload.t==='hi'){
-        if(joinTimer)clearInterval(joinTimer);
-        me=payload.me;showGame();
-      }else if(payload.t==='s'){
-        S=payload.s;render();
-      }else if(payload.t==='p'){
-        toast('🔍 Патрон: '+(payload.v?'БОЕВОЙ 🔴':'холостой ⚪'));
-      }else if(payload.t==='x'){
-        err('Комната занята или игра уже идёт');
-      }
-    })
-    .subscribe(async (status,error)=>{
-      if(status==='SUBSCRIBED'){
-        if(connTimeout)clearTimeout(connTimeout);
-        await sbChannel.track({role:'guest'});
-        const sendHello=()=>sbChannel.send({type:'broadcast',event:'msg',payload:{t:'n',n:name(),from:uid}});
-        sendHello();
-        let tries=0;
-        joinTimer=setInterval(()=>{
-          if(me>=0){clearInterval(joinTimer);return}
-          tries++;
-          if(tries>8){err('Комната не найдена. Проверь код.');return}
-          sendHello();
-        },1200);
-      }else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){
-        err('Ошибка Supabase ('+status+'): '+(error?.message||'проверь соединение или выключи VPN'));
-      }
-    });
-}
-
-function send(a){
-  if(host)return act(me,a);
-  if(sbChannel){
-    sbChannel.send({type:'broadcast',event:'msg',payload:{t:'a',a,from:uid}});
-  }
-}
-
-function shr(){const u=location.href.split('#')[0]+'#'+code;navigator.share?navigator.share({title:'За столом',text:'Заходи играть!',url:u}).catch(()=>{}):navigator.clipboard.writeText(u).then(()=>toast('Ссылка скопирована'))}
-
-/* ---------- ЭКРАН ---------- */
-function fig(p){return `<svg viewBox="0 0 60 80"><g stroke="#ece4d0" stroke-width="5" stroke-linecap="round" fill="none"><path d="M30 24v28"/>${P.map((q,i)=>p.l[i]?`<path d="${q[0]}"/>`:`<circle cx="${q[1]}" cy="${q[2]}" r="5" fill="#c1121f" stroke="none"/>`).join('')}${p.hp>0?'<circle cx="30" cy="14" r="9"/>':'<path d="M22 10l16 10M38 10L22 20" stroke="#c1121f"/>'}</g></svg>`}
-function pick(k){const m=S.ph=='play'&&S.turn==me&&S.st=='act';if(!m)return;const it=S.pl[me].it[k];if(!IT[it][3]){sel=-1;return send({t:'use',k})}sel=sel==k?-1:k;render()}
-function go(i){if(sel>=0){const k=sel;sel=-1;send({t:'use',k,g:i})}else send({t:'shoot',g:i})}
-function boom(i){snd();const f=$('#fl');f.classList.remove('a');void f.offsetWidth;f.classList.add('a');const c=$('#c'+i);if(!c)return;c.classList.add('sh');const r=c.getBoundingClientRect();
- for(let k=0;k<14;k++){const s=document.createElement('div'),z=6+R(22);s.className='sp';s.style.cssText=`width:${z}px;height:${z}px;left:${r.left+R(r.width)}px;top:${r.top+R(r.height)}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),4000)}}
-function render(){if(!S)return;const pl=S.ph!='lobby';
- $('#lob').hidden=pl;$('#tb').hidden=!pl;
- $('#top').innerHTML=`<span>Комната <b class="f">${code}</b></span><button onclick="shr()">Позвать друзей</button>`;
- if(!pl){$('#lob').innerHTML=`<h2>Ждём игроков (${S.pl.filter(p=>!p.gone).length}/4)</h2>`+S.pl.map(p=>`<div class="c">${E(p.n)}${p.gone?' (вышел)':''}</div>`).join('')+(host?`<button onclick="start()" ${S.pl.length<2?'disabled':''}>Начать игру</button>`:'<p>Ждём, пока хост начнёт…</p>');return}
- const t=S.pl[S.turn],mine=S.ph=='play'&&S.turn==me&&S.st=='act';if(!mine)sel=-1;
- $('#info').innerHTML=S.ph=='over'?`🏆 ${S.win!=null?E(S.pl[S.win].n)+' выжил за столом!':'Никто не выжил…'} ${host?'<button onclick="start()">Сыграть ещё</button>':''}`:S.st=='wheel'?'🎡 Колесо судьбы крутится…':S.st=='quiz'?`🧠 Испытание: ${E(t.n)}`:S.turn==me?'Твой ход: стреляй или используй предметы':`Ходит ${E(t.n)}`;
- $('#gun').innerHTML=`🔴 боевых: <b>${S.live}</b><br>⚪ холостых: <b>${S.bl}</b>`;
- if(S.wheel&&S.wheel.k!=lk){lk=S.wheel.k;$('#wh').style.transform=`rotate(${1800*lk-S.wheel.r*45}deg)`}
- $('#pl').innerHTML=S.pl.map((p,i)=>`<div class="c ${i==S.turn&&S.ph=='play'?'on':''} ${p.hp<=0?'dead':''}" id="c${i}">${fig(p)}<b>${E(p.n)}${i==me?' (ты)':''}</b><div>${p.hp>0?'❤'.repeat(p.hp):'☠'} ${p.ct?'⛓':''}${p.ps?'☠':''}${p.sw?'🪚':''}</div>${mine&&p.hp>0?`<button onclick="go(${i})">${sel>=0?'Применить':i==me?'Выстрелить в себя':'Выстрелить'}</button>`:''}</div>`).join('');
- const m=S.pl[me];
- $('#inv').innerHTML=m.it.map((x,k)=>`<button class="${sel==k?'sel':''}" onclick="pick(${k})">${IT[x][0]}<small>${IT[x][1]}</small></button>`).join('');
- $('#hint').textContent=sel>=0?`${IT[m.it[sel]][2]} — выбери цель`:m.it.length?'Нажми предмет, чтобы применить':'';
- $('#lg').innerHTML=S.log.map(l=>`<div>${E(l)}</div>`).join('');
- const q=$('#qz');q.hidden=S.st!='quiz'||S.ph!='play';
- if(!q.hidden)q.innerHTML=S.turn==me?`<h2>${S.q.t} = ?</h2><p>12 секунд. Ошибёшься — выстрел в тебя.</p>`+S.q.o.map((o,i)=>`<button onclick="send({t:'ans',i:${i}})">${o}</button>`).join(''):`<h2>${E(t.n)} решает: ${S.q.t}</h2><p>Ошибётся — получит пулю 😈</p>`;
- if(S.fx&&S.fx.k!=lfx){lfx=S.fx.k;boom(S.fx.i)}}
-</script></body></html>
-'холостой ⚪'));
-      }else if(payload.t==='x'){
-        err('Комната занята или игра уже идёт');
-      }
-    })
-    .subscribe(async (status,error)=>{
-      if(status==='SUBSCRIBED'){
-        if(connTimeout)clearTimeout(connTimeout);
-        await sbChannel.track({role:'guest'});
-        const sendHello=()=>sbChannel.send({type:'broadcast',event:'msg',payload:{t:'n',n:name(),from:uid}});
-        sendHello();
-        let tries=0;
-        joinTimer=setInterval(()=>{
-          if(me>=0){clearInterval(joinTimer);return}
-          tries++;
-          if(tries>8){err('Комната не найдена. Проверь код.');return}
-          sendHello();
-        },1200);
-      }else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){
-        err('Ошибка Supabase ('+status+'): '+(error?.message||'проверь ключ eyJ... или VPN'));
-      }
-    });
-}
-
-function send(a){
-  if(host)return act(me,a);
-  if(sbChannel){
-    sbChannel.send({type:'broadcast',event:'msg',payload:{t:'a',a,from:uid}});
-  }
-}
-
-function shr(){const u=location.href.split('#')[0]+'#'+code;navigator.share?navigator.share({title:'За столом',text:'Заходи играть!',url:u}).catch(()=>{}):navigator.clipboard.writeText(u).then(()=>toast('Ссылка скопирована'))}
-
-/* ---------- ЭКРАН ---------- */
-function fig(p){return `<svg viewBox="0 0 60 80"><g stroke="#ece4d0" stroke-width="5" stroke-linecap="round" fill="none"><path d="M30 24v28"/>${P.map((q,i)=>p.l[i]?`<path d="${q[0]}"/>`:`<circle cx="${q[1]}" cy="${q[2]}" r="5" fill="#c1121f" stroke="none"/>`).join('')}${p.hp>0?'<circle cx="30" cy="14" r="9"/>':'<path d="M22 10l16 10M38 10L22 20" stroke="#c1121f"/>'}</g></svg>`}
-function pick(k){const m=S.ph=='play'&&S.turn==me&&S.st=='act';if(!m)return;const it=S.pl[me].it[k];if(!IT[it][3]){sel=-1;return send({t:'use',k})}sel=sel==k?-1:k;render()}
-function go(i){if(sel>=0){const k=sel;sel=-1;send({t:'use',k,g:i})}else send({t:'shoot',g:i})}
-function boom(i){snd();const f=$('#fl');f.classList.remove('a');void f.offsetWidth;f.classList.add('a');const c=$('#c'+i);if(!c)return;c.classList.add('sh');const r=c.getBoundingClientRect();
- for(let k=0;k<14;k++){const s=document.createElement('div'),z=6+R(22);s.className='sp';s.style.cssText=`width:${z}px;height:${z}px;left:${r.left+R(r.width)}px;top:${r.top+R(r.height)}px`;document.body.appendChild(s);setTimeout(()=>s.remove(),4000)}}
-function render(){if(!S)return;const pl=S.ph!='lobby';
- $('#lob').hidden=pl;$('#tb').hidden=!pl;
- $('#top').innerHTML=`<span>Комната <b class="f">${code}</b></span><button onclick="shr()">Позвать друзей</button>`;
- if(!pl){$('#lob').innerHTML=`<h2>Ждём игроков (${S.pl.filter(p=>!p.gone).length}/4)</h2>`+S.pl.map(p=>`<div class="c">${E(p.n)}${p.gone?' (вышел)':''}</div>`).join('')+(host?`<button onclick="start()" ${S.pl.length<2?'disabled':''}>Начать игру</button>`:'<p>Ждём, пока хост начнёт…</p>');return}
- const t=S.pl[S.turn],mine=S.ph=='play'&&S.turn==me&&S.st=='act';if(!mine)sel=-1;
- $('#info').innerHTML=S.ph=='over'?`🏆 ${S.win!=null?E(S.pl[S.win].n)+' выжил за столом!':'Никто не выжил…'} ${host?'<button onclick="start()">Сыграть ещё</button>':''}`:S.st=='wheel'?'🎡 Колесо судьбы крутится…':S.st=='quiz'?`🧠 Испытание: ${E(t.n)}`:S.turn==me?'Твой ход: стреляй или используй предметы':`Ходит ${E(t.n)}`;
- $('#gun').innerHTML=`🔴 боевых: <b>${S.live}</b><br>⚪ холостых: <b>${S.bl}</b>`;
- if(S.wheel&&S.wheel.k!=lk){lk=S.wheel.k;$('#wh').style.transform=`rotate(${1800*lk-S.wheel.r*45}deg)`}
- $('#pl').innerHTML=S.pl.map((p,i)=>`<div class="c ${i==S.turn&&S.ph=='play'?'on':''} ${p.hp<=0?'dead':''}" id="c${i}">${fig(p)}<b>${E(p.n)}${i==me?' (ты)':''}</b><div>${p.hp>0?'❤'.repeat(p.hp):'☠'} ${p.ct?'⛓':''}${p.ps?'☠':''}${p.sw?'🪚':''}</div>${mine&&p.hp>0?`<button onclick="go(${i})">${sel>=0?'Применить':i==me?'Выстрелить в себя':'Выстрелить'}</button>`:''}</div>`).join('');
- const m=S.pl[me];
- $('#inv').innerHTML=m.it.map((x,k)=>`<button class="${sel==k?'sel':''}" onclick="pick(${k})">${IT[x][0]}<small>${IT[x][1]}</small></button>`).join('');
- $('#hint').textContent=sel>=0?`${IT[m.it[sel]][2]} — выбери цель`:m.it.length?'Нажми предмет, чтобы применить':'';
- $('#lg').innerHTML=S.log.map(l=>`<div>${E(l)}</div>`).join('');
- const q=$('#qz');q.hidden=S.st!='quiz'||S.ph!='play';
- if(!q.hidden)q.innerHTML=S.turn==me?`<h2>${S.q.t} = ?</h2><p>12 секунд. Ошибёшься — выстрел в тебя.</p>`+S.q.o.map((o,i)=>`<button onclick="send({t:'ans',i:${i}})">${o}</button>`).join(''):`<h2>${E(t.n)} решает: ${S.q.t}</h2><p>Ошибётся — получит пулю 😈</p>`;
- if(S.fx&&S.fx.k!=lfx){lfx=S.fx.k;boom(S.fx.i)}}
-</script></body></html>
+<div id="ov" hidden></div><div id="fl"></div><div id="ts"></div>
+<script>!function(e,t){"object"==typeof exports&&"object"==typeof module?module.exports=t():"function"==typeof define&&define.amd?define([],t):"object"==typeof exports?exports.supabase=t():e.supabase=t()}(self,(()=>(()=>{"use strict";var e,t,s,r,i={235:(e,t,s)=>{s.r(t),s.d(t,{AuthAdminApi:()=>ie,AuthApiError:()=>T,AuthClient:()=>ne,AuthError:()=>w,AuthImplicitGrantRedirectError:()=>x,AuthInvalidCredentialsError:()=>$,AuthInvalidTokenResponseError:()=>A,AuthPKCEGrantCodeExchangeError:()=>C,AuthRetryableFetchError:()=>R,AuthSessionMissingError:()=>j,AuthUnknownError:()=>E,AuthWeakPasswordError:()=>L,CustomAuthError:()=>O,GoTrueAdminApi:()=>K,GoTrueClient:()=>re,NavigatorLockAcquireTimeoutError:()=>X,isAuthApiError:()=>S,isAuthError:()=>k,isAuthRetryableFetchError:()=>I,isAuthSessionMissingError:()=>P,isAuthWeakPasswordError:()=>U,lockInternals:()=>Y,navigatorLock:()=>Z});const r="2.65.0",i={"X-Client-Info":`gotrue-js/${r}`},n="X-Supabase-Api-Version",o={"2024-01-01":{timestamp:Date.parse("2024-01-01T00:00:00.0Z"),name:"2024-01-01"}},a=()=>"undefined"!=typeof document,c={tested:!1,writable:!1},l=()=>{if(!a())return!1;try{if("object"!=typeof globalThis.localStorage)return!1}catch(e){return!1}if(c.tested)return c.writable;const e=`lswt-${Math.random()}${Math.random()}`;try{globalThis.localStorage.setItem(e,e),globalThis.localStorage.removeItem(e),c.tested=!0,c.writable=!0}catch(e){c.tested=!0,c.writable=!1}return c.writable};function h(e){const t={},s=new URL(e);if(s.hash&&"#"===s.hash[0])try{new URLSearchParams(s.hash.substring(1)).forEach(((e,s)=>{t[s]=e}))}catch(e){}return s.searchParams.forEach(((e,s)=>{t[s]=e})),t}const u=e=>{let t;return t=e||("undefined"==typeof fetch?(...e)=>Promise.resolve().then(s.bind(s,907)).then((({default:t})=>t(...e))):fetch),(...e)=>t(...e)},d=e=>"object"==typeof e&&null!==e&&"status"in e&&"ok"in e&&"json"in e&&"function"==typeof e.json,f=async(e,t,s)=>{await e.setItem(t,JSON.stringify(s))},p=async(e,t)=>{const s=await e.getItem(t);if(!s)return null;try{return JSON.parse(s)}catch(e){return s}},g=async(e,t)=>{await e.removeItem(t)};class y{constructor(){this.promise=new y.promiseConstructor(((e,t)=>{this.resolve=e,this.reject=t}))}}function v(e){const t=e.split(".");if(3!==t.length)throw new Error("JWT is not valid: not a JWT structure");if(!/^([a-z0-9_-]{4})*($|[a-z0-9_-]{3}=?$|[a-z0-9_-]{2}(==)?$)$/i.test(t[1]))throw new Error("JWT is not valid: payload is not in base64url format");const s=t[1];return JSON.parse(function(e){const t="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";let s,r,i,n,o,a,c,l="",h=0;for(e=e.replace("-","+").replace("_","/");h<e.length;)n=t.indexOf(e.charAt(h++)),o=t.indexOf(e.charAt(h++)),a=t.indexOf(e.charAt(h++)),c=t.indexOf(e.charAt(h++)),s=n<<2|o>>4,r=(15&o)<<4|a>>2,i=(3&a)<<6|c,l+=String.fromCharCode(s),64!=a&&0!=r&&(l+=String.fromCharCode(r)),64!=c&&0!=i&&(l+=String.fromCharCode(i));return l}(s))}function m(e){return("0"+e.toString(16)).substr(-2)}async function _(e,t,s=!1){const r=function(){const e=new Uint32Array(56);if("undefined"==typeof crypto){const e="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~",t=e.length;let s="";for(let r=0;r<56;r++)s+=e.charAt(Math.floor(Math.random()*t));return s}return crypto.getRandomValues(e),Array.from(e,m).join("")}();let i=r;s&&(i+="/PASSWORD_RECOVERY"),await f(e,`${t}-code-verifier`,i);const n=await async function(e){if("undefined"==typeof crypto||void 0===crypto.subtle||"undefined"==typeof TextEncoder)return console.warn("WebCrypto API is not supported. Code challenge method will default to use plain instead of sha256."),e;const t=await async function(e){const t=(new TextEncoder).encode(e),s=await crypto.subtle.digest("SHA-256",t),r=new Uint8Array(s);return Array.from(r).map((e=>String.fromCharCode(e))).join("")}(e);return btoa(t).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}(r);return[n,r===n?"plain":"s256"]}y.promiseConstructor=Promise;const b=/^2[0-9]{3}-(0[1-9]|1[0-2])-(0[1-9]|1[0-9]|2[0-9]|3[0-1])$/i;class w extends Error{constructor(e,t,s){super(e),this.__isAuthError=!0,this.name="AuthError",this.status=t,this.code=s}}function k(e){return"object"==typeof e&&null!==e&&"__isAuthError"in e}class T extends w{constructor(e,t,s){super(e,t,s),this.name="AuthApiError",this.status=t,this.code=s}}function S(e){return k(e)&&"AuthApiError"===e.name}class E extends w{constructor(e,t){super(e),this.name="AuthUnknownError",this.originalError=t}}class O extends w{constructor(e,t,s,r){super(e,s,r),this.name=t,this.status=s}}class j extends O{constructor(){super("Auth session missing!","AuthSessionMissingError",400,void 0)}}function P(e){return k(e)&&"AuthSessionMissingError"===e.name}class A extends O{constructor(){super("Auth session or user missing","AuthInvalidTokenResponseError",500,void 0)}}class $ extends O{constructor(e){super(e,"AuthInvalidCredentialsError",400,void 0)}}class x extends O{constructor(e,t=null){super(e,"AuthImplicitGrantRedirectError",500,void 0),this.details=null,this.details=t}toJSON(){return{name:this.name,message:this.message,status:this.status,details:this.details}}}class C extends O{constructor(e,t=null){super(e,"AuthPKCEGrantCodeExchangeError",500,void 0),this.details=null,this.details=t}toJSON(){return{name:this.name,message:this.message,status:this.status,details:this.details}}}class R extends O{constructor(e,t){super(e,"AuthRetryableFetchError",t,void 0)}}function I(e){return k(e)&&"AuthRetryableFetchError"===e.name}class L extends O{constructor(e,t,s){super(e,"AuthWeakPasswordError",t,"weak_password"),this.reasons=s}}function U(e){return k(e)&&"AuthWeakPasswordError"===e.name}const D=e=>e.msg||e.message||e.error_description||e.error||JSON.stringify(e),N=[502,503,504];async function F(e){var t;if(!d(e))throw new R(D(e),0);if(N.includes(e.status))throw new R(D(e),e.status);let s,r;try{s=await e.json()}catch(e){throw new E(D(e),e)}const i=function(e){const t=e.headers.get(n);if(!t)return null;if(!t.match(b))return null;try{return new Date(`${t}T00:00:00.0Z`)}catch(e){return null}}(e);if(i&&i.getTime()>=o["2024-01-01"].timestamp&&"object"==typeof s&&s&&"string"==typeof s.code?r=s.code:"object"==typeof s&&s&&"string"==typeof s.error_code&&(r=s.error_code),r){if("weak_password"===r)throw new L(D(s),e.status,(null===(t=s.weak_password)||void 0===t?void 0:t.reasons)||[]);if("session_not_found"===r)throw new j}else if("object"==typeof s&&s&&"object"==typeof s.weak_password&&s.weak_password&&Array.isArray(s.weak_password.reasons)&&s.weak_password.reasons.length&&s.weak_password.reasons.reduce(((e,t)=>e&&"string"==typeof t),!0))throw new L(D(s),e.status,s.weak_password.reasons);throw new T(D(s),e.status||500,r)}async function M(e,t,s,r){var i;const a=Object.assign({},null==r?void 0:r.headers);a[n]||(a[n]=o["2024-01-01"].name),(null==r?void 0:r.jwt)&&(a.Authorization=`Bearer ${r.jwt}`);const c=null!==(i=null==r?void 0:r.query)&&void 0!==i?i:{};(null==r?void 0:r.redirectTo)&&(c.redirect_to=r.redirectTo);const l=Object.keys(c).length?"?"+new URLSearchParams(c).toString():"",h=await async function(e,t,s,r,i,n){const o=((e,t,s,r)=>{const i={method:e,headers:(null==t?void 0:t.headers)||{}};return"GET"===e?i:(i.headers=Object.assign({"Content-Type":"application/json;charset=UTF-8"},null==t?void 0:t.headers),i.body=JSON.stringify(r),Object.assign(Object.assign({},i),s))})(t,r,{},n);let a;try{a=await e(s,Object.assign({},o))}catch(e){throw console.error(e),new R(D(e),0)}if(a.ok||await F(a),null==r?void 0:r.noResolveJson)return a;try{return await a.json()}catch(e){await F(e)}}(e,t,s+l,{headers:a,noResolveJson:null==r?void 0:r.noResolveJson},0,null==r?void 0:r.body);return(null==r?void 0:r.xform)?null==r?void 0:r.xform(h):{data:Object.assign({},h),error:null}}function B(e){var t;let s=null;var r;return function(e){return e.access_token&&e.refresh_token&&e.expires_in}(e)&&(s=Object.assign({},e),e.expires_at||(s.expires_at=(r=e.expires_in,Math.round(Date.now()/1e3)+r))),{data:{session:s,user:null!==(t=e.user)&&void 0!==t?t:e},error:null}}function q(e){const t=B(e);return!t.error&&e.weak_password&&"object"==typeof e.weak_password&&Array.isArray(e.weak_password.reasons)&&e.weak_password.reasons.length&&e.weak_password.message&&"string"==typeof e.weak_password.message&&e.weak_password.reasons.reduce(((e,t)=>e&&"string"==typeof t),!0)&&(t.data.weak_password=e.weak_password),t}function z(e){var t;return{data:{user:null!==(t=e.user)&&void 0!==t?t:e},error:null}}function H(e){return{data:e,error:null}}function J(e){const{action_link:t,email_otp:s,hashed_token:r,redirect_to:i,verification_type:n}=e,o=function(e,t){var s={};for(var r in e)Object.prototype.hasOwnProperty.call(e,r)&&t.indexOf(r)<0&&(s[r]=e[r]);if(null!=e&&"function"==typeof Object.getOwnPropertySymbols){var i=0;for(r=Object.getOwnPropertySymbols(e);i<r.length;i++)t.indexOf(r[i])<0&&Object.prototype.propertyIsEnumerable.call(e,r[i])&&(s[r[i]]=e[r[i]])}return s}(e,["action_link","email_otp","hashed_token","redirect_to","verification_type"]);return{data:{properties:{action_link:t,email_otp:s,hashed_token:r,redirect_to:i,verification_type:n},user:Object.assign({},o)},error:null}}function G(e){return e}class K{constructor({url:e="",headers:t={},fetch:s}){this.url=e,this.headers=t,this.fetch=u(s),this.mfa={listFactors:this._listFactors.bind(this),deleteFactor:this._deleteFactor.bind(this)}}async signOut(e,t="global"){try{return await M(this.fetch,"POST",`${this.url}/logout?scope=${t}`,{headers:this.headers,jwt:e,noResolveJson:!0}),{data:null,error:null}}catch(e){if(k(e))return{data:null,error:e};throw e}}async inviteUserByEmail(e,t={}){try{return await M(this.fetch,"POST",`${this.url}/invite`,{body:{email:e,data:t.data},headers:this.headers,redirectTo:t.redirectTo,xform:z})}catch(e){if(k(e))return{data:{user:null},error:e};throw e}}async generateLink(e){try{const{options:t}=e,s=function(e,t){var s={};for(var r in e)Object.prototype.hasOwnProperty.call(e,r)&&t.indexOf(r)<0&&(s[r]=e[r]);if(null!=e&&"function"==typeof Object.getOwnPropertySymbols){var i=0;for(r=Object.getOwnPropertySymbols(e);i<r.length;i++)t.indexOf(r[i])<0&&Object.prototype.propertyIsEnumerable.call(e,r[i])&&(s[r[i]]=e[r[i]])}return s}(e,["options"]),r=Object.assign(Object.assign({},s),t);return"newEmail"in s&&(r.new_email=null==s?void 0:s.newEmail,delete r.newEmail),await M(this.fetch,"POST",`${this.url}/admin/generate_link`,{body:r,headers:this.headers,xform:J,redirectTo:null==t?void 0:t.redirectTo})}catch(e){if(k(e))return{data:{properties:null,user:null},error:e};throw e}}async createUser(e){try{return await M(this.fetch,"POST",`${this.url}/admin/users`,{body:e,headers:this.headers,xform:z})}catch(e){if(k(e))return{data:{user:null},error:e};throw e}}async listUsers(e){var t,s,r,i,n,o,a;try{const c={nextPage:null,lastPage:0,total:0},l=await M(this.fetch,"GET",`${this.url}/admin/users`,{headers:this.headers,noResolveJson:!0,query:{page:null!==(s=null===(t=null==e?void 0:e.page)||void 0===t?void 0:t.toString())&&void 0!==s?s:"",per_page:null!==(i=null===(r=null==e?void 0:e.perPage)||void 0===r?void 0:r.toString())&&void 0!==i?i:""},xform:G});if(l.error)throw l.error;const h=await l.json(),u=null!==(n=l.headers.get("x-total-count"))&&void 0!==n?n:0,d=null!==(a=null===(o=l.headers.get("link"))||void 0===o?void 0:o.split(","))&&void 0!==a?a:[];return d.length>0&&(d.forEach((e=>{const t=parseInt(e.split(";")[0].split("=")[1].substring(0,1)),s=JSON.parse(e.split(";")[1].split("=")[1]);c[`${s}Page`]=t})),c.total=parseInt(u)),{data:Object.assign(Object.assign({},h),c),error:null}}catch(e){if(k(e))return{data:{users:[]},error:e};throw e}}async getUserById(e){try{return await M(this.fetch,"GET",`${this.url}/admin/users/${e}`,{headers:this.headers,xform:z})}catch(e){if(k(e))return{data:{user:null},error:e};throw e}}async updateUserById(e,t){try{return await M(this.fetch,"PUT",`${this.url}/admin/users/${e}`,{body:t,headers:this.headers,xform:z})}catch(e){if(k(e))return{data:{user:null},error:e};throw e}}async deleteUser(e,t=!1){try{return await M(this.fetch,"DELETE",`${this.url}/admin/users/${e}`,{headers:this.headers,body:{should_s

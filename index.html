@@ -94,4 +94,207 @@ details{margin-top:14px;font-size:14px;color:#ece4d0cc}
 </div></div>
 </main>
 <div id="ov" hidden></div><div id="fl"></div><div id="ts"></div>
-<script>!function(e,t){"object"==typeof exports&&"object"==typeof module?module.exports=t():"function"==typeof define&&define.amd?define([],t):"object"==typeof exports?exports.supabase=t():e.supabase=t()}(self,(()=>(()=>{"use strict";var e,t,s,r,i={235:(e,t,s)=>{s.r(t),s.d(t,{AuthAdminApi:()=>ie,AuthApiError:()=>T,AuthClient:()=>ne,AuthError:()=>w,AuthImplicitGrantRedirectError:()=>x,AuthInvalidCredentialsError:()=>$,AuthInvalidTokenResponseError:()=>A,AuthPKCEGrantCodeExchangeError:()=>C,AuthRetryableFetchError:()=>R,AuthSessionMissingError:()=>j,AuthUnknownError:()=>E,AuthWeakPasswordError:()=>L,CustomAuthError:()=>O,GoTrueAdminApi:()=>K,GoTrueClient:()=>re,NavigatorLockAcquireTimeoutError:()=>X,isAuthApiError:()=>S,isAuthError:()=>k,isAuthRetryableFetchError:()=>I,isAuthSessionMissingError:()=>P,isAuthWeakPasswordError:()=>U,lockInternals:()=>Y,navigatorLock:()=>Z});const r="2.65.0",i={"X-Client-Info":`gotrue-js/${r}`},n="X-Supabase-Api-Version",o={"2024-01-01":{timestamp:Date.parse("2024-01-01T00:00:00.0Z"),name:"2024-01-01"}},a=()=>"undefined"!=typeof document,c={tested:!1,writable:!1},l=()=>{if(!a())return!1;try{if("object"!=typeof globalThis.localStorage)return!1}catch(e){return!1}if(c.tested)return c.writable;const e=`lswt-${Math.random()}${Math.random()}`;try{globalThis.localStorage.setItem(e,e),globalThis.localStorage.removeItem(e),c.tested=!0,c.writable=!0}catch(e){c.tested=!0,c.writable=!1}return c.writable};function h(e){const t={},s=new URL(e);if(s.hash&&"#"===s.hash[0])try{new URLSearchParams(s.hash.substring(1)).forEach(((e,s)=>{t[s]=e}))}catch(e){}return s.searchParams.forEach(((e,s)=>{t[s]=e})),t}const u=e=>{let t;return t=e||("undefined"==typeof fetch?(...e)=>Promise.resolve().then(s.bind(s,907)).then((({default:t})=>t(...e))):fetch),(...e)=>t(...e)},d=e=>"object"==typeof e&&null!==e&&"status"in e&&"ok"in e&&"json"in e&&"function"==typeof e.json,f=async(e,t,s)=>{await e.setItem(t,JSON.stringify(s))},p=async(e,t)=>{const s=await e.getItem(t);if(!s)return null;try{return JSON.parse(s)}catch(e){return s}},g=async(e,t)=>{await e.removeItem(t)};class y{constructor(){this.promise=new y.promiseConstructor(((e,t)=>{this.resolve=e,this.reject=t}))}}function v(e){const t=e.split(".");if(3!==t.length)throw new Error("JWT is not valid: not a JWT structure");if(!/^([a-z0-9_-]{4})*($|[a-z0-9_-]{3}=?$|[a-z0-9_-]{2}(==)?$)$/i.test(t[1]))throw new Error("JWT is not valid: payload is not in base64url format");const s=t[1];return JSON.parse(function(e){const t="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";let s,r,i,n,o,a,c,l="",h=0;for(e=e.replace("-","+").replace("_","/");h<e.length;)n=t.indexOf(e.charAt(h++)),o=t.indexOf(e.charAt(h++)),a=t.indexOf(e.charAt(h++)),c=t.indexOf(e.charAt(h++)),s=n<<2|o>>4,r=(15&o)<<4|a>>2,i=(3&a)<<6|c,l+=String.fromCharCode(s),64!=a&&0!=r&&(l+=String.fromCharCode(r)),64!=c&&0!=i&&(l+=String.fromCharCode(i));return l}(s))}function m(e){return("0"+e.toString(16)).substr(-2)}async function _(e,t,s=!1){const r=function(){const e=new Uint32Array(56);if("undefined"==typeof crypto){const e="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~",t=e.length;let s="";for(let r=0;r<56;r++)s+=e.charAt(Math.floor(Math.random()*t));return s}return crypto.getRandomValues(e),Array.from(e,m).join("")}();let i=r;s&&(i+="/PASSWORD_RECOVERY"),await f(e,`${t}-code-verifier`,i);const n=await async function(e){if("undefined"==typeof crypto||void 0===crypto.subtle||"undefined"==typeof TextEncoder)return console.warn("WebCrypto API is not supported. Code challenge method will default to use plain instead of sha256."),e;const t=await async function(e){const t=(new TextEncoder).encode(e),s=await crypto.subtle.digest("SHA-256",t),r=new Uint8Array(s);return Array.from(r).map((e=>String.fromCharCode(e))).join("")}(e);return btoa(t).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}(r);return[n,r===n?"plain":"s256"]}y.promiseConstructor=Promise;const b=/^2[0-9]{3}-(0[1-9]|1[0-2])-(0[1-9]|1[0-9]|2[0-9]|3[0-1])$/i;class w extends Error{constructor(e,t,s){super(e),this.__isAuthError=!0,this.name="AuthError",this.status=t,this.code=s}}function k(e){return"object"==typeof e&&null!==e&&"__isAuthError"in e}class T extends w{constructor(e,t,s){super(e,t,s),this.name="AuthApiError",this.status=t,this.code=s}}function S(e){return k(e)&&"AuthApiError"===e.name}class E extends w{constructor(e,t){super(e),this.name="AuthUnknownError",this.originalError=t}}class O extends w{constructor(e,t,s,r){super(e,s,r),this.name=t,this.status=s}}class j extends O{constructor(){super("Auth session missing!","AuthSessionMissingError",400,void 0)}}function P(e){return k(e)&&"AuthSessionMissingError"===e.name}class A extends O{constructor(){super("Auth session or user missing","AuthInvalidTokenResponseError",500,void 0)}}class $ extends O{constructor(e){super(e,"AuthInvalidCredentialsError",400,void 0)}}class x extends O{constructor(e,t=null){super(e,"AuthImplicitGrantRedirectError",500,void 0),this.details=null,this.details=t}toJSON(){return{name:this.name,message:this.message,status:this.status,details:this.details}}}class C extends O{constructor(e,t=null){super(e,"AuthPKCEGrantCodeExchangeError",500,void 0),this.details=null,this.details=t}toJSON(){return{name:this.name,message:this.message,status:this.status,details:this.details}}}class R extends O{constructor(e,t){super(e,"AuthRetryableFetchError",t,void 0)}}function I(e){return k(e)&&"AuthRetryableFetchError"===e.name}class L extends O{constructor(e,t,s){super(e,"AuthWeakPasswordError",t,"weak_password"),this.reasons=s}}function U(e){return k(e)&&"AuthWeakPasswordError"===e.name}const D=e=>e.msg||e.message||e.error_description||e.error||JSON.stringify(e),N=[502,503,504];async function F(e){var t;if(!d(e))throw new R(D(e),0);if(N.includes(e.status))throw new R(D(e),e.status);let s,r;try{s=await e.json()}catch(e){throw new E(D(e),e)}const i=function(e){const t=e.headers.get(n);if(!t)return null;if(!t.match(b))return null;try{return new Date(`${t}T00:00:00.0Z`)}catch(e){return null}}(e);if(i&&i.getTime()>=o["2024-01-01"].timestamp&&"object"==typeof s&&s&&"string"==typeof s.code?r=s.code:"object"==typeof s&&s&&"string"==typeof s.error_code&&(r=s.error_code),r){if("weak_password"===r)throw new L(D(s),e.status,(null===(t=s.weak_password)||void 0===t?void 0:t.reasons)||[]);if("session_not_found"===r)throw new j}else if("object"==typeof s&&s&&"object"==typeof s.weak_password&&s.weak_password&&Array.isArray(s.weak_password.reasons)&&s.weak_password.reasons.length&&s.weak_password.reasons.reduce(((e,t)=>e&&"string"==typeof t),!0))throw new L(D(s),e.status,s.weak_password.reasons);throw new T(D(s),e.status||500,r)}async function M(e,t,s,r){var i;const a=Object.assign({},null==r?void 0:r.headers);a[n]||(a[n]=o["2024-01-01"].name),(null==r?void 0:r.jwt)&&(a.Authorization=`Bearer ${r.jwt}`);const c=null!==(i=null==r?void 0:r.query)&&void 0!==i?i:{};(null==r?void 0:r.redirectTo)&&(c.redirect_to=r.redirectTo);const l=Object.keys(c).length?"?"+new URLSearchParams(c).toString():"",h=await async function(e,t,s,r,i,n){const o=((e,t,s,r)=>{const i={method:e,headers:(null==t?void 0:t.headers)||{}};return"GET"===e?i:(i.headers=Object.assign({"Content-Type":"application/json;charset=UTF-8"},null==t?void 0:t.headers),i.body=JSON.stringify(r),Object.assign(Object.assign({},i),s))})(t,r,{},n);let a;try{a=await e(s,Object.assign({},o))}catch(e){throw console.error(e),new R(D(e),0)}if(a.ok||await F(a),null==r?void 0:r.noResolveJson)return a;try{return await a.json()}catch(e){await F(e)}}(e,t,s+l,{headers:a,noResolveJson:null==r?void 0:r.noResolveJson},0,null==r?void 0:r.body);return(null==r?void 0:r.xform)?null==r?void 0:r.xform(h):{data:Object.assign({},h),error:null}}function B(e){var t;let s=null;var r;return function(e){return e.access_token&&e.refresh_token&&e.expires_in}(e)&&(s=Object.assign({},e),e.expires_at||(s.expires_at=(r=e.expires_in,Math.round(Date.now()/1e3)+r))),{data:{session:s,user:null!==(t=e.user)&&void 0!==t?t:e},error:null}}function q(e){const t=B(e);return!t.error&&e.weak_password&&"object"==typeof e.weak_password&&Array.isArray(e.weak_password.reasons)&&e.weak_password.reasons.length&&e.weak_password.message&&"string"==typeof e.weak_password.message&&e.weak_password.reasons.reduce(((e,t)=>e&&"string"==typeof t),!0)&&(t.data.weak_password=e.weak_password),t}function z(e){var t;return{data:{user:null!==(t=e.user)&&void 0!==t?t:e},error:null}}function H(e){return{data:e,error:null}}function J(e){const{action_link:t,email_otp:s,hashed_token:r,redirect_to:i,verification_type:n}=e,o=function(e,t){var s={};for(var r in e)Object.prototype.hasOwnProperty.call(e,r)&&t.indexOf(r)<0&&(s[r]=e[r]);if(null!=e&&"function"==typeof Object.getOwnPropertySymbols){var i=0;for(r=Object.getOwnPropertySymbols(e);i<r.length;i++)t.indexOf(r[i])<0&&Object.prototype.propertyIsEnumerable.call(e,r[i])&&(s[r[i]]=e[r[i]])}return s}(e,["action_link","email_otp","hashed_token","redirect_to","verification_type"]);return{data:{properties:{action_link:t,email_otp:s,hashed_token:r,redirect_to:i,verification_type:n},user:Object.assign({},o)},error:null}}function G(e){return e}class K{constructor({url:e="",headers:t={},fetch:s}){this.url=e,this.headers=t,this.fetch=u(s),this.mfa={listFactors:this._listFactors.bind(this),deleteFactor:this._deleteFactor.bind(this)}}async signOut(e,t="global"){try{return await M(this.fetch,"POST",`${this.url}/logout?scope=${t}`,{headers:this.headers,jwt:e,noResolveJson:!0}),{data:null,error:null}}catch(e){if(k(e))return{data:null,error:e};throw e}}async inviteUserByEmail(e,t={}){try{return await M(this.fetch,"POST",`${this.url}/invite`,{body:{email:e,data:t.data},headers:this.headers,redirectTo:t.redirectTo,xform:z})}catch(e){if(k(e))return{data:{user:null},error:e};throw e}}async generateLink(e){try{const{options:t}=e,s=function(e,t){var s={};for(var r in e)Object.prototype.hasOwnProperty.call(e,r)&&t.indexOf(r)<0&&(s[r]=e[r]);if(null!=e&&"function"==typeof Object.getOwnPropertySymbols){var i=0;for(r=Object.getOwnPropertySymbols(e);i<r.length;i++)t.indexOf(r[i])<0&&Object.prototype.propertyIsEnumerable.call(e,r[i])&&(s[r[i]]=e[r[i]])}return s}(e,["options"]),r=Object.assign(Object.assign({},s),t);return"newEmail"in s&&(r.new_email=null==s?void 0:s.newEmail,delete r.newEmail),await M(this.fetch,"POST",`${this.url}/admin/generate_link`,{body:r,headers:this.headers,xform:J,redirectTo:null==t?void 0:t.redirectTo})}catch(e){if(k(e))return{data:{properties:null,user:null},error:e};throw e}}async createUser(e){try{return await M(this.fetch,"POST",`${this.url}/admin/users`,{body:e,headers:this.headers,xform:z})}catch(e){if(k(e))return{data:{user:null},error:e};throw e}}async listUsers(e){var t,s,r,i,n,o,a;try{const c={nextPage:null,lastPage:0,total:0},l=await M(this.fetch,"GET",`${this.url}/admin/users`,{headers:this.headers,noResolveJson:!0,query:{page:null!==(s=null===(t=null==e?void 0:e.page)||void 0===t?void 0:t.toString())&&void 0!==s?s:"",per_page:null!==(i=null===(r=null==e?void 0:e.perPage)||void 0===r?void 0:r.toString())&&void 0!==i?i:""},xform:G});if(l.error)throw l.error;const h=await l.json(),u=null!==(n=l.headers.get("x-total-count"))&&void 0!==n?n:0,d=null!==(a=null===(o=l.headers.get("link"))||void 0===o?void 0:o.split(","))&&void 0!==a?a:[];return d.length>0&&(d.forEach((e=>{const t=parseInt(e.split(";")[0].split("=")[1].substring(0,1)),s=JSON.parse(e.split(";")[1].split("=")[1]);c[`${s}Page`]=t})),c.total=parseInt(u)),{data:Object.assign(Object.assign({},h),c),error:null}}catch(e){if(k(e))return{data:{users:[]},error:e};throw e}}async getUserById(e){try{return await M(this.fetch,"GET",`${this.url}/admin/users/${e}`,{headers:this.headers,xform:z})}catch(e){if(k(e))return{data:{user:null},error:e};throw e}}async updateUserById(e,t){try{return await M(this.fetch,"PUT",`${this.url}/admin/users/${e}`,{body:t,headers:this.headers,xform:z})}catch(e){if(k(e))return{data:{user:null},error:e};throw e}}async deleteUser(e,t=!1){try{return await M(this.fetch,"DELETE",`${this.url}/admin/users/${e}`,{headers:this.headers,body:{should_s
+<script>
+const SUPABASE_URL='https://tcosdktfqilddbaikxtx.supabase.co';
+const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRjb3Nka3RmcWlsZGRiYWlreHR4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY4MDQwMzAsImV4cCI6MjExMjM4MDAzMH0.iEGTr8sN23wlN3tV2FulUohpUAprKHwayuoVNbJlBew';
+const $=s=>document.querySelector(s),R=n=>Math.floor(Math.random()*n),E=s=>String(s).replace(/[<>&"]/g,'');
+const IT=[['🔍','Лупа','узнать текущий патрон',0],['🍺','Пиво','выбросить текущий патрон',0],['⛓','Наручники','цель пропустит ход',1],['🪚','Пила','урон ×2 в этом ходу',0],['💊','Аптечка','+1 жизнь себе или другу',1],['☠','Яд','−1 жизнь в начале хода цели',1],['🫳','Вор','украсть предмет у цели',1]];
+const LN=['оторвало левую руку','оторвало правую руку','оторвало левую ногу','оторвало правую ногу'];
+const WH=['🎁','💊','💀','🎁🎁','🧠','⛓','🪚','☠'];
+const WN=['предмет','лечение','проклятие','два предмета','испытание','оковы','пила на ход','яд сопернику'];
+const P=[["M30 36L12 48",20,40],["M30 36L48 48",40,40],["M30 54L18 74",25,62],["M30 54L42 74",35,62]];
+const CL=['#8a2f2f','#2f5f8a','#7a6a24','#5a2f8a'];
+let S,me=-1,host=false,ws=null,hbTimer=null,sendMsg=null,joinTimer=null,connTimeout=null,conns={},G={k:0},sel=-1,aim=-1,code='',lk=0,lfx=0,lev=0,ovk='',mute=0,ac,refId=0;
+const uid='u'+Math.random().toString(36).slice(2,10);
+const nextRef=()=>String(++refId);
+const name=()=>E($('#nm').value.trim()||'Игрок'+(1+R(99)));
+function setBusy(b){$('#btn-host').disabled=b;$('#btn-join').disabled=b}
+function closeWs(){clearInterval(hbTimer);clearTimeout(connTimeout);if(ws){ws.onopen=ws.onmessage=ws.onerror=ws.onclose=null;try{ws.close()}catch(e){}ws=null}sendMsg=null}
+const err=m=>{setBusy(false);clearInterval(joinTimer);closeWs();$('#er').textContent=m;$('#menu').hidden=false;$('#game').hidden=true};
+function toast(m){const t=$('#ts');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',3500)}
+if(location.protocol==='file:'||location.protocol==='content:')$('#er').textContent='Файл открыт локально с телефона — открой игру по ссылке сайта (https://gremee.github.io/...), иначе браузер блокирует скрипты.';
+
+/* звук */
+const AC=window.AudioContext||window.webkitAudioContext;
+function nz(d,v){if(mute||!AC)return;try{ac=ac||new AC();const n=ac.sampleRate*d,b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n)**3;const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=v;s.buffer=b;s.connect(g);g.connect(ac.destination);s.start()}catch(e){}}
+function tn(f,d,v=.2,t='square'){if(mute||!AC)return;try{ac=ac||new AC();const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+setInterval(()=>{if(document.body.classList.contains('low')){tn(55,.14,.5,'sine');setTimeout(()=>tn(48,.14,.4,'sine'),190)}},1100);
+$('#wh').innerHTML=WH.map((w,i)=>`<span style="transform:rotate(${i*45}deg) translate(-14px,-52px)">${w}</span>`).join('');
+if(location.hash.length>1)$('#cd').value=location.hash.slice(1);
+
+/* ---------- ХОСТ: логика ---------- */
+const sb=o=>sendMsg&&sendMsg(o);
+function bc(){if(!host)return;if(G.mag){S.live=G.mag.filter(x=>x).length;S.bl=G.mag.length-S.live}render();sb({t:'s',s:S})}
+const say=m=>{S.log.push(m);S.log=S.log.slice(-5)};
+const ev=(t,c)=>S.ev={k:Date.now()+Math.random(),t,c};
+const alive=()=>S.pl.map((p,i)=>p.hp>0?i:-1).filter(i=>i>=0);
+function hit(i,d){const p=S.pl[i],o=[];for(let k=0;k<d&&p.hp>0;k++){p.hp--;if(p.hp>0){const a=p.l.map((v,j)=>v?j:-1).filter(j=>j>=0),j=a[R(a.length)];p.l[j]=0;o.push(LN[j])}else o.push('снесло голову')}
+ say(`💥 ${p.n}: ${o.join(', ')}${p.hp<=0?' — погиб!':''}`);S.fx={i,k:Date.now()}}
+function heal(i){const p=S.pl[i];if(p.hp>=5||p.hp<=0)return;p.hp++;const m=p.l.map((v,j)=>v?-1:j).filter(j=>j>=0);if(m.length)p.l[m[R(m.length)]]=1;say(`💊 ${p.n}: пришили конечность`)}
+function addItem(i,n){const p=S.pl[i];while(n--&&p.it.length<6)p.it.push(R(IT.length))}
+function reload(){const n=4+R(3),l=1+R(n-1);G.mag=[...Array(l).fill(1),...Array(n-l).fill(0)].sort(()=>Math.random()-.5);alive().forEach(i=>addItem(i,2));say(`🔄 Заряжено: ${l} боевых, ${n-l} холостых. Всем по 2 предмета`)}
+function start(){const old=S.pl,nc={};S.pl=[];old.forEach((p,i)=>{if(!p.gone){if(i>0){nc[S.pl.length]=conns[i];conns[i].i=S.pl.length}S.pl.push(p)}});conns=nc;
+ if(S.pl.length<2)return toast('Нужно минимум 2 игрока');
+ S.pl.forEach(p=>Object.assign(p,{hp:5,l:[1,1,1,1],it:[],ct:0,ps:0,sw:0}));
+ for(const i in conns)conns[i].send({t:'hi',me:+i});
+ S.ph='play';S.log=[];S.win=null;S.q=null;reload();beginTurn(R(S.pl.length))}
+function nextTurn(from){const w=alive();if(w.length<2){S.ph='over';S.win=w[0]??null;S.st='';return bc()}
+ let i=from;do{i=(i+1)%S.pl.length}while(S.pl[i].hp<=0);beginTurn(i)}
+function beginTurn(i){const p=S.pl[i];S.turn=i;p.sw=0;S.q=null;
+ if(p.ps){p.ps--;say(`☠ Яд жжёт ${p.n}`);hit(i,1);if(p.hp<=0)return nextTurn(i)}
+ if(p.ct){p.ct=0;say(`⛓ ${p.n} в наручниках и пропускает ход`);return nextTurn(i)}
+ S.st='wheel';const r=R(8);S.wheel={k:++G.k,r};bc();setTimeout(()=>applyWheel(i,r),3500)}
+function applyWheel(i,r){const p=S.pl[i];if(S.turn!=i||S.ph!='play')return;say(`🎡 ${p.n}: ${WN[r]}`);ev(WH[r]+' '+WN[r],'g');S.st='act';
+ if(r==0)addItem(i,1);if(r==3)addItem(i,2);if(r==1)heal(i);if(r==6)p.sw=1;
+ if(r==2){hit(i,1);if(p.hp<=0)return nextTurn(i)}
+ if(r==5){p.ct=0;return nextTurn(i)}
+ if(r==7){const t=alive().filter(x=>x!=i);if(t.length)S.pl[t[R(t.length)]].ps++}
+ if(r==4){const a=2+R(9),b=2+R(9),c=R(9);G.ans=a*b+c;const o=new Set([G.ans]);while(o.size<4)o.add(G.ans+R(15)-7);S.q={t:`${a} × ${b} + ${c}`,o:[...o].sort(()=>Math.random()-.5)};S.st='quiz';G.tm=setTimeout(()=>quizEnd(i,false),12500)}
+ bc()}
+function quizEnd(i,ok){if(S.st!='quiz'||S.turn!=i)return;clearTimeout(G.tm);const p=S.pl[i];S.q=null;S.st='act';
+ if(ok){say(`✅ ${p.n} решил верно: +предмет`);addItem(i,1)}else{say(`❌ ${p.n} ошибся — выстрел!`);hit(i,1);if(p.hp<=0)return nextTurn(i)}bc()}
+function act(pid,a){if(!host||S.ph!='play'||pid!=S.turn)return;const p=S.pl[pid];
+ if(a.t=='ans'&&S.st=='quiz')return quizEnd(pid,S.q.o[a.i]==G.ans);
+ if(S.st!='act')return;const T=S.pl[a.g];
+ if(a.t=='use'){const it=p.it[a.k];if(it==null)return;
+  if(IT[it][3]&&(!T||T.hp<=0||(a.g==pid&&[2,5,6].includes(it))))return;
+  if(it==6&&!T.it.length)return conns[pid]?conns[pid].send({t:'m',m:'У цели нет предметов'}):toast('У цели нет предметов');
+  p.it.splice(a.k,1);say(`${IT[it][0]} ${p.n}: ${IT[it][1]}${IT[it][3]&&a.g!=pid?' → '+T.n:''}`);
+  if(it==0){const v=G.mag[0];if(pid==0)toast('🔍 Патрон: '+(v?'БОЕВОЙ 🔴':'холостой ⚪'));else conns[pid].send({t:'p',v})}
+  if(it==1){const s=G.mag.shift();say(`   выброшен ${s?'боевой':'холостой'} патрон`)}
+  if(it==2)T.ct=1;if(it==3)p.sw=1;if(it==4)heal(a.g);if(it==5)T.ps++;
+  if(it==6)p.it.push(T.it.splice(R(T.it.length),1)[0]);
+  if(!G.mag.length)reload();return bc()}
+ if(a.t=='shoot'){if(!T||T.hp<=0)return;const s=G.mag.shift(),d=p.sw?2:1;p.sw=0;
+  say(`🔫 ${p.n} → ${a.g==pid?'в себя':T.n}: ${s?'БАХ! боевой':'щёлк… холостой'}`);ev(s?'БАХ!':'ЩЁЛК…',s?'r':'w');
+  if(s)hit(a.g,d);if(!G.mag.length)reload();
+  if(!s&&a.g==pid){say(`😮‍💨 ${p.n} ходит ещё раз`);return bc()}
+  nextTurn(pid)}}
+function left(i){if(i==null||!S)return;const p=S.pl[i];p.gone=1;if(S.ph=='play'&&p.hp>0){p.hp=0;say(`🚪 ${p.n} сбежал со стола`);S.turn==i||alive().length<2?nextTurn(i):bc()}else bc()}
+
+/* ---------- СЕТЬ: прямой WebSocket к Supabase Realtime ---------- */
+function showGame(){setBusy(false);clearTimeout(connTimeout);$('#menu').hidden=true;$('#game').hidden=false}
+function wsSend(topic,event,payload,ref,join_ref){
+ if(!ws||ws.readyState!==1)return;
+ const msg={topic,event,payload};
+ if(ref)msg.ref=ref;
+ if(join_ref)msg.join_ref=join_ref;
+ ws.send(JSON.stringify(msg));
+}
+function connectRoom(roomCode,onReady,onMsg,onLeave){
+ closeWs();
+ const topic='realtime:zastolem-'+roomCode;
+ const joinRef=nextRef();
+ let joined=false;
+ connTimeout=setTimeout(()=>{closeWs();err('Нет ответа от сервера (12 сек). Проверь интернет или выключи VPN.')},12000);
+ try{
+  ws=new WebSocket(SUPABASE_URL.replace(/^http/i,'ws')+'/realtime/v1/websocket?apikey='+encodeURIComponent(SUPABASE_KEY)+'&vsn=1.0.0');
+ }catch(e){
+  return err('Браузер заблокировал подключение: '+e.message);
+ }
+ ws.onopen=()=>{
+  wsSend(topic,'phx_join',{config:{broadcast:{ack:false,self:false},presence:{key:uid},private:false},access_token:SUPABASE_KEY},joinRef,joinRef);
+  hbTimer=setInterval(()=>wsSend('phoenix','heartbeat',{},nextRef()),25000);
+ };
+ ws.onmessage=e=>{
+  let m;
+  try{m=JSON.parse(e.data)}catch(x){return}
+  if(m.topic!==topic)return;
+  if(m.event==='phx_reply'&&m.ref===joinRef){
+   if(m.payload&&m.payload.status==='ok'){
+    joined=true;
+    clearTimeout(connTimeout);
+    wsSend(topic,'presence',{type:'presence',event:'track',payload:{u:uid}},nextRef(),joinRef);
+    onReady(obj=>wsSend(topic,'broadcast',{type:'broadcast',event:'msg',payload:obj},nextRef(),joinRef));
+   }else{
+    closeWs();
+    err('Сервер отклонил подключение: '+JSON.stringify(m.payload?.response||m.payload));
+   }
+  }else if(m.event==='broadcast'&&m.payload&&m.payload.event==='msg'){
+   onMsg(m.payload.payload);
+  }else if(m.event==='presence_diff'&&m.payload&&m.payload.leaves&&onLeave){
+   for(const k in m.payload.leaves)onLeave(k);
+  }
+ };
+ ws.onerror=()=>{
+  if(!joined){closeWs();err('Ошибка соединения с сервером. Проверь интернет или выключи VPN.')}
+ };
+ ws.onclose=ev=>{
+  clearInterval(hbTimer);
+  if(!joined){clearTimeout(connTimeout);err('Соединение закрыто (код '+ev.code+'). Попробуй ещё раз.')}
+ };
+}
+function mkHost(){
+ $('#er').textContent='';
+ setBusy(true);
+ conns={};
+ host=false;
+ code=Array.from({length:4},()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[R(31)]).join('');
+ connectRoom(
+  code,
+  sendFn=>{
+   sendMsg=sendFn;
+   host=true;
+   me=0;
+   S={ph:'lobby',pl:[{n:name()}],log:[]};
+   showGame();
+   bc();
+  },
+  d=>{
+   if(!d||!S||(d.to&&d.to!==uid))return;
+   if(d.t==='n'){
+    const ex=Object.keys(conns).find(k=>conns[k].uid===d.from);
+    if(ex!=null){conns[ex].send({t:'hi',me:+ex});return bc()}
+    if(S.ph!=='lobby'||S.pl.filter(p=>!p.gone).length>=4)return sb({t:'x',to:d.from});
+    const i=S.pl.push({n:E(d.n)})-1;
+    conns[i]={uid:d.from,i,open:true,send:o=>sb({...o,to:d.from})};
+    conns[i].send({t:'hi',me:i});
+    bc();
+   }else if(d.t==='a'){
+    const i=Object.keys(conns).find(k=>conns[k].uid===d.from);
+    if(i!=null)act(+i,d.a);
+   }
+  },
+  key=>{
+   const i=Object.keys(conns).find(k=>conns[k].uid===key);
+   if(i!=null){conns[i].open=false;left(+i)}
+  }
+ );
+}
+function join(c){
+ $('#er').textContent='';
+ code=c.trim().toUpperCase();
+ if(code.length<4)return err('Введи код из 4 символов');
+ setBusy(true);
+ me=-1;
+ host=false;
+ S=null;
+ connectRoom(
+  code,
+  sendFn=>{
+   sendMsg=sendFn;
+   const hi=()=>sb({t:'n',n:name(),from:uid});
+   hi();
+   let k=0;
+   joinTimer=setInterval(()=>{
+    if(me>=0)return clearInterval(joinTimer);
+    if(++k>8)return err('Комната не найдена. Проверь код.');
+    hi();
+   },1200);
+  },
+  d=>{
+   if(!d||(d.to&&d.to!==uid))return;
+   if(d.t==='hi'){clearInterval(joinTimer);me=d.me;showGame();render()}
+   else if(d.t==='s'){S=d.s;render()}
+   else if(d.t==='p')toast('🔍 Патрон: '+(d.v?'БОЕВОЙ 🔴':'холостой ⚪'))
+   else if(d.t==='m')toast(d.m)
+   else if(d.t==='x')err('Комната занята или игра уже идёт')
+  },
+  null
+ );
+}
+const send=a=>host?act(me,a):sb({t:'a',a,from:uid});
+function shr(){const u=location.href.split('#')[0]+'#'+code;navigator.share?navigator.share({title:'За столом',text:'Садись за стол, код '+code,url:u}).catch(()=>{}):navigator.clipboard.writeText(u).then(()=>toast('Ссылка скопирована'))}
+
+/* ---------- ЭКРАН ---------- */
+function fig(p,c){const d=p.hp<=0;return `<svg viewBox="0 0 60 80"><g stroke-linecap="round" fill="none" stroke-width="7"><path d="M30 30v26" stroke="${c}" stroke-width="15"/>${P.map((q,i)=>p.l[i]?`<path d

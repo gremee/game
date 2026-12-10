@@ -222,13 +222,13 @@
   scene.add(copCar);
 
   // Стол с пиццей на кухне (декор)
-  const kTable = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.85, 1.3), new THREE.MeshStandardMaterial({ color: 0x6b442a }));
-  kTable.position.set(3.8 * TILE, 0.425, 3.2 * TILE);
+  const kTable = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.85, 1.2), new THREE.MeshStandardMaterial({ color: 0x6b442a }));
+  kTable.position.set(4.2 * TILE, 0.425, 2.6 * TILE);
   scene.add(kTable);
-  wallBoxes.push({ minX: 3.8 * TILE - 1.1, maxX: 3.8 * TILE + 1.1, minZ: 3.2 * TILE - 0.65, maxZ: 3.2 * TILE + 0.65 });
+  wallBoxes.push({ minX: 4.2 * TILE - 1.0, maxX: 4.2 * TILE + 1.0, minZ: 2.6 * TILE - 0.6, maxZ: 2.6 * TILE + 0.6 });
 
   const pizza = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.06, 16), new THREE.MeshStandardMaterial({ color: 0xf59e0b }));
-  pizza.position.set(3.8 * TILE, 0.88, 3.2 * TILE);
+  pizza.position.set(4.2 * TILE, 0.88, 2.6 * TILE);
   scene.add(pizza);
 
   // Тайники (мебель)
@@ -597,12 +597,13 @@
       roles[idxs[1]] = 'detective';
     }
 
+    // Безопасные точки спавна в центре каждой комнаты (вдали от стен, столов и тайников)
     const houseSpawns = [
-      { x: 3.5 * TILE, z: 3.5 * TILE },
-      { x: 14.5 * TILE, z: 2.5 * TILE },
-      { x: 9.0 * TILE, z: 6.5 * TILE },
-      { x: 3.5 * TILE, z: 10.5 * TILE },
-      { x: 14.5 * TILE, z: 10.5 * TILE }
+      { x: 2.5 * TILE, z: 3.8 * TILE },   // Кухня (свободная зона у двери)
+      { x: 13.5 * TILE, z: 2.5 * TILE },  // Ванная
+      { x: 9.0 * TILE, z: 6.5 * TILE },   // Центральный холл
+      { x: 3.5 * TILE, z: 10.5 * TILE },  // Гостиная
+      { x: 14.0 * TILE, z: 10.5 * TILE }  // Спальня
     ];
 
     const usedBots = [...BOT_NAMES].sort(() => Math.random() - 0.5);
@@ -626,7 +627,7 @@
         hiddenIn: -1,
         x: sp.x,
         z: sp.z,
-        yaw: r === 'detective' ? Math.PI : 0,
+        yaw: 0,
         uvTimer: 0
       });
 
@@ -768,20 +769,20 @@
   }
 
   function getNearbyTarget(actor) {
-    let bestSpot = null, bestSpotDist = 2.5;
+    let bestSpot = null, bestSpotDist = 2.6;
     for (const sp of SPOTS_DEF) {
       const d = Math.hypot(actor.x - sp.gx * TILE, actor.z - sp.gz * TILE);
       if (d < bestSpotDist) { bestSpotDist = d; bestSpot = sp; }
     }
 
-    let bestChar = null, bestCharDist = 2.2;
+    let bestChar = null, bestCharDist = 2.3;
     for (const c of state.chars) {
       if (c.id === actor.id || c.hiddenIn >= 0) continue;
       const d = Math.hypot(actor.x - c.x, actor.z - c.z);
       if (d < bestCharDist) { bestCharDist = d; bestChar = c; }
     }
 
-    let bestPuddle = null, bestPuddleDist = 1.8;
+    let bestPuddle = null, bestPuddleDist = 1.9;
     for (const p of state.puddles) {
       if (p.uvOnly) continue;
       const d = Math.hypot(actor.x - p.x, actor.z - p.z);
@@ -929,11 +930,11 @@
   function stepBots(dt) {
     if (!isHost || !state || state.phase === 'over') return;
     const roomCenters = [
-      { x: 3.5 * TILE, z: 3.5 * TILE },
-      { x: 14.5 * TILE, z: 2.5 * TILE },
+      { x: 2.5 * TILE, z: 3.8 * TILE },
+      { x: 13.5 * TILE, z: 2.5 * TILE },
       { x: 9.0 * TILE, z: 6.5 * TILE },
       { x: 3.5 * TILE, z: 10.5 * TILE },
-      { x: 14.5 * TILE, z: 10.5 * TILE }
+      { x: 14.0 * TILE, z: 10.5 * TILE }
     ];
 
     for (const c of state.chars) {
@@ -973,8 +974,8 @@
       mem.wait -= dt;
       if (mem.wait <= 0 || Math.hypot(mem.tx - c.x, mem.tz - c.z) < 0.7) {
         const pick = roomCenters[R(roomCenters.length)];
-        mem.tx = pick.x + (Math.random() - 0.5) * 2.5;
-        mem.tz = pick.z + (Math.random() - 0.5) * 2.5;
+        mem.tx = pick.x + (Math.random() - 0.5) * 2.2;
+        mem.tz = pick.z + (Math.random() - 0.5) * 2.2;
         mem.wait = 2.0 + Math.random() * 3.5;
       }
 
@@ -1137,16 +1138,14 @@
 
         // Если тащим тело — оно следует за убийцей
         if (draggingId >= 0 && state.chars[draggingId]) {
-          state.chars[draggingId].x = me.x + Math.sin(yaw) * 0.85;
-          state.chars[draggingId].z = me.z + Math.cos(yaw) * 0.85;
+          state.chars[draggingId].x = me.x - Math.sin(yaw) * 0.85;
+          state.chars[draggingId].z = me.z - Math.cos(yaw) * 0.85;
         }
 
-        // Камера от первого лица
+        // Камера от первого лица (обнуляем rotation.z, чтобы убрать наклон после lookAt в меню)
         const bob = len > 0.1 ? Math.sin(now * 0.012) * 0.04 : 0;
         camera.position.set(me.x, 1.58 + bob, me.z);
-        camera.rotation.order = 'YXZ';
-        camera.rotation.y = yaw;
-        camera.rotation.x = pitch;
+        camera.rotation.set(pitch, yaw, 0, 'YXZ');
 
         // Свет фонарика / УФ-сканера
         const isDet = me.role === 'detective';
